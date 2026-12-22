@@ -1,0 +1,128 @@
+id: java-no-domain-spring-import
+valid:
+  - |
+    package com.app.service; import org.springframework.stereotype.Component; class T {}
+  - |
+    package com.app.infrastructure; import org.springframework.stereotype.Component; class T {}
+  - |
+    package com.app.domains; import org.springframework.stereotype.Component; class T {}
+  - |
+    package com.app.mydomain; import org.springframework.stereotype.Component; class T {}
+  - |
+    package com.app.domain2; import org.springframework.stereotype.Component; class T {}
+  - |
+    package com.app.Domain; import org.springframework.stereotype.Component; class T {}
+  - |
+    import org.springframework.stereotype.Component; class T {}
+  - |
+    package com.app.domain; import com.app.api.Contract; class T {}
+  - |
+    package com.app.domain; import org.springframeworkx.Type; class T {}
+  - |
+    package com.app.domain; import org.spring.framework.Type; class T {}
+  - |
+    package com.app.domain; import com.vendor.org.springframework.Type; class T {}
+  - |
+    package com.app.domain; import springframework.Type; class T {}
+  - |
+    package com.app.domain; import ORG.springframework.Type; class T {}
+  - |
+    package com.app.domain; import org.Springframework.Type; class T {}
+  - |
+    package com.app.domain; import org.springframeworkx.*; class T {}
+  - |
+    package com.app.domain; import com.vendor.org.springframework.*; class T {}
+  - |
+    package com.app.domain; import static org.springframeworkx.Type.VALUE; class T {}
+  - |
+    package com.app.domain; import static com.vendor.org.springframework.Type.VALUE; class T {}
+  - |
+    package com.app.domain; import static org.springframeworkx.Type.*; class T {}
+  - |
+    package com.app.domain; import static com.vendor.org.springframework.Type.*; class T {}
+  - |
+    package com.app.domain; import jakarta.persistence.Entity; class T {}
+  - |
+    package com.app.domain; import javax.persistence.Entity; class T {}
+  - |
+    package com.app.domain; import org.hibernate.Session; class T {}
+  - |
+    package com.app.domain; import jakarta.validation.Valid; class T {}
+  - |
+    package com.app.domain; import org.springframework; class T {}
+  - |
+    package com.app.domain; import static org.springframework.VALUE; class T {}
+  - |
+    package com.app.domain; import static org.springframework.*; class T {}
+  - |
+    package com.app.domain; class T { String text="import org.springframework.stereotype.Component;"; }
+  - |
+    package com.app.domain; /* import org.springframework.stereotype.Component; */ class T {}
+  - |
+    /* package com.app.domain; */ import org.springframework.stereotype.Component; class T {}
+  # 已知漏报：代码中的全限定引用与反射不在首版范围。
+  - |
+    package com.app.domain; class T { @org.springframework.stereotype.Component class Nested {} }
+  - |
+    package com.app.domain; class T { org.springframework.context.ApplicationContext field; }
+  - |
+    package com.app.domain; class T { Object f() throws Exception { return Class.forName("org.springframework.stereotype.Component"); } }
+invalid:
+  - |
+    package domain; import org.springframework.stereotype.Component; class T {}
+  - |
+    package domain; import org.springframework.context.ApplicationContext; class T {}
+  - |
+    package domain; import org.springframework.context.support.GenericApplicationContext; class T {}
+  - |
+    package domain; import org.springframework.transaction.annotation.Transactional; class T {}
+  - |
+    package domain; import org.springframework.beans.factory.annotation.Autowired; class T {}
+  - |
+    package com.app.domain; import org.springframework.stereotype.Component; class T {}
+  - |
+    package com.app.domain; import org.springframework.context.ApplicationContext; class T {}
+  - |
+    package com.app.domain; import org.springframework.context.support.GenericApplicationContext; class T {}
+  - |
+    package com.app.domain; import org.springframework.transaction.annotation.Transactional; class T {}
+  - |
+    package com.app.domain; import org.springframework.beans.factory.annotation.Autowired; class T {}
+  - |
+    package com.app.domain.model; import org.springframework.stereotype.Component; class T {}
+  - |
+    package com.app.domain.model; import org.springframework.context.ApplicationContext; class T {}
+  - |
+    package com.app.domain.model; import org.springframework.context.support.GenericApplicationContext; class T {}
+  - |
+    package com.app.domain.model; import org.springframework.transaction.annotation.Transactional; class T {}
+  - |
+    package com.app.domain.model; import org.springframework.beans.factory.annotation.Autowired; class T {}
+  - |
+    package com.app.feature.domain.internal; import org.springframework.stereotype.Component; class T {}
+  - |
+    package com.app.feature.domain.internal; import org.springframework.context.ApplicationContext; class T {}
+  - |
+    package com.app.feature.domain.internal; import org.springframework.context.support.GenericApplicationContext; class T {}
+  - |
+    package com.app.feature.domain.internal; import org.springframework.transaction.annotation.Transactional; class T {}
+  - |
+    package com.app.feature.domain.internal; import org.springframework.beans.factory.annotation.Autowired; class T {}
+  - |
+    package com.app.domain; import org.springframework.*; class T {}
+  - |
+    package com.app.domain; import org.springframework.context.*; class T {}
+  - |
+    package com.app.domain; import org.springframework.transaction.annotation.*; class T {}
+  - |
+    package com.app.domain; import static org.springframework.core.Ordered.HIGHEST_PRECEDENCE; class T {}
+  - |
+    package com.app.domain; import static org.springframework.util.Assert.notNull; class T {}
+  - |
+    package com.app.domain; import static org.springframework.core.Ordered.*; class T {}
+  - |
+    package com.app.domain;
+    import
+      org.springframework.stereotype.Component;
+    @Component
+    class T {}

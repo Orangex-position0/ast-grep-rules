@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+# 改编自 ast-grep-essentials，来源和修改说明见 THIRD_PARTY_NOTICES.md。
+id: rust-reqwest-no-invalid-tls
+language: Rust
+severity: warning
+message: 请勿在生产 HTTPS 客户端中关闭证书或主机名校验。
+note: '参考 coderabbitai/ast-grep-essentials@7312010 的 reqwest-accept-invalid-rust。
+
+  仅检查规则明确支持的语法，不提供完整类型或数据流分析；无自动修复。
+
+  空密码可能配合外部认证；测试凭证和特殊 TLS 场景需人工复核。
+
+  范围、例外和已知漏报见 README 的 Rust security rules 小节。'
+utils:
+  matcher-1:
+    kind: call_expression
+    any:
+    - pattern: $CLIENT.danger_accept_invalid_hostnames(true)
+    - pattern: $CLIENT.danger_accept_invalid_certs(true)
+rule:
+  any:
+  - matches: matcher-1
+constraints:
+  CLIENT:
+    regex: ^reqwest::Client::builder\(\)

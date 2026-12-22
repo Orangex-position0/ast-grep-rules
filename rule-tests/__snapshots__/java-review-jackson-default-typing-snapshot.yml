@@ -1,0 +1,38 @@
+id: java-review-jackson-default-typing
+snapshots:
+  "class Custom { void enableDefaultTyping() {} } class T { void f(Custom c) { c.enableDefaultTyping(); } }\n":
+    labels:
+    - source: c.enableDefaultTyping()
+      style: primary
+      start: 76
+      end: 99
+  "class T { void f() { mapper.enableDefaultTyping(); } }\n":
+    labels:
+    - source: mapper.enableDefaultTyping()
+      style: primary
+      start: 21
+      end: 49
+  "class T { void f() { mapper.enableDefaultTyping(mode); } }\n":
+    labels:
+    - source: mapper.enableDefaultTyping(mode)
+      style: primary
+      start: 21
+      end: 53
+  "class T { void f() { mapper.enableDefaultTyping(mode, inclusion); } }\n":
+    labels:
+    - source: mapper.enableDefaultTyping(mode, inclusion)
+      style: primary
+      start: 21
+      end: 64
+  "class T { void f() { mapper.enableDefaultTypingAsProperty(mode, \"@type\"); } }\n":
+    labels:
+    - source: mapper.enableDefaultTypingAsProperty(mode, "@type")
+      style: primary
+      start: 21
+      end: 72
+  "class T { void f() { new ObjectMapper().enableDefaultTyping().registerModule(module); } }\n":
+    labels:
+    - source: new ObjectMapper().enableDefaultTyping()
+      style: primary
+      start: 21
+      end: 61

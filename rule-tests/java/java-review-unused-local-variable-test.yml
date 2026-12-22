@@ -1,0 +1,36 @@
+id: java-review-unused-local-variable
+valid:
+  - |
+    class T { int f() { int count = 1; return count; } }
+  - |
+    class T { void f() { int count = 1; log("start"); if (ready()) { log(convert(count)); } } }
+  - |
+    class T { void f() { int count = 1; Runnable r = () -> log(count); r.run(); } }
+  - |
+    class T { void f() { int count; count = 1; } }
+  # 已知漏报：后续的同名字段被视为使用。
+  - |
+    class T { int count; void f() { int count = 1; log(this.count); } }
+  - |
+    class T { void f() { int first = 1, second = 2, third = 3; log(first); } }
+  - |
+    class T { int field; void f(int param) { for (int i = 0; ready(); ) { run(); } } }
+  - |
+    class T { void f(java.util.List<String> values) { for (String value : values) { run(); } } }
+  - |
+    class T { void f() { try (var resource = open()) { run(); } catch (Exception ex) { run(); } } }
+  - |
+    class T { void f() { var _ = open(); } }
+invalid:
+  - |
+    class T { void f() { int count = 1; } }
+  - |
+    class T { void f() { int count = load(); run(); } }
+  - |
+    class T { void f() { int count; } }
+  - |
+    class T { void f() { if (ready()) { final var item = load(); } } }
+  - |
+    class T { void f() { int count = 1; /* count */ log("count"); int counter = 2; log(counter); } }
+  - |
+    class T { void f() { { int count = 1; } { int count = 2; log(count); } } }

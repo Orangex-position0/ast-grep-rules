@@ -1,0 +1,12 @@
+id: java-review-jackson-default-typing
+language: Java
+severity: warning
+message: 请复核旧 default typing API 的输入可信度、允许类型和迁移路径。
+note: |
+  适用于仍使用旧 API 的 Jackson 2.x 项目；这些方法从 2.10 起弃用。
+  不解析接收者类型，同名方法可能误报。命中不证明存在可利用漏洞，
+  未命中也不证明配置安全；不自动选择 PolymorphicTypeValidator 的允许范围。
+rule:
+  any:
+    - pattern: $MAPPER.enableDefaultTyping($$$ARGS)
+    - pattern: $MAPPER.enableDefaultTypingAsProperty($$$ARGS)

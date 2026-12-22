@@ -1,0 +1,86 @@
+id: java-no-catch-throwable
+snapshots:
+  "class T { void f() { try { run(); } catch (@A final java.lang.Throwable e) { throw e; } } }\n":
+    labels:
+    - source: catch (@A final java.lang.Throwable e) { throw e; }
+      style: primary
+      start: 36
+      end: 87
+    - source: java.lang.Throwable
+      style: secondary
+      start: 52
+      end: 71
+    - source: "@A final java.lang.Throwable e"
+      style: secondary
+      start: 43
+      end: 73
+  "class T { void f() { try { run(); } catch (Throwable e) { throw e; } } }\n":
+    labels:
+    - source: catch (Throwable e) { throw e; }
+      style: primary
+      start: 36
+      end: 68
+    - source: Throwable
+      style: secondary
+      start: 43
+      end: 52
+    - source: Throwable e
+      style: secondary
+      start: 43
+      end: 54
+  "class T { void f() { try { run(); } catch (Throwable e) {} } }\n":
+    labels:
+    - source: catch (Throwable e) {}
+      style: primary
+      start: 36
+      end: 58
+    - source: Throwable
+      style: secondary
+      start: 43
+      end: 52
+    - source: Throwable e
+      style: secondary
+      start: 43
+      end: 54
+  "class T { void f() { try { run(); } catch (final Throwable e) { throw e; } } }\n":
+    labels:
+    - source: catch (final Throwable e) { throw e; }
+      style: primary
+      start: 36
+      end: 74
+    - source: Throwable
+      style: secondary
+      start: 49
+      end: 58
+    - source: final Throwable e
+      style: secondary
+      start: 43
+      end: 60
+  "class T { void f() { try { run(); } catch (java.lang.Throwable e) { logger.error(\"failed\", e); } } }\n":
+    labels:
+    - source: catch (java.lang.Throwable e) { logger.error("failed", e); }
+      style: primary
+      start: 36
+      end: 96
+    - source: java.lang.Throwable
+      style: secondary
+      start: 43
+      end: 62
+    - source: java.lang.Throwable e
+      style: secondary
+      start: 43
+      end: 64
+  "class Throwable extends Exception {} class T { void f() { try { run(); } catch (Throwable e) { throw e; } } }\n":
+    labels:
+    - source: catch (Throwable e) { throw e; }
+      style: primary
+      start: 73
+      end: 105
+    - source: Throwable
+      style: secondary
+      start: 80
+      end: 89
+    - source: Throwable e
+      style: secondary
+      start: 80
+      end: 91

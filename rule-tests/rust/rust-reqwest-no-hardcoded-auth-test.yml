@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+id: rust-reqwest-no-hardcoded-auth
+valid:
+  - "use reqwest::Client; \nasync fn test1() -> Result<(), reqwest::Error> {\nlet client = reqwest::Client::new();\n\
+    let resp = client.delete(\"http://httpbin.org/delete\")\n.basic_auth(\"admin\", Some(hardcoded-password))\n\
+    .send()\n.await?;\nprintln!(\"body = {:?}\", resp);\nOk(())\n}\n"
+  - async fn f() { let client = reqwest::Client::new(); client.get("https://example.com").bearer_auth(std::env::var("API_TOKEN").unwrap());
+    }
+invalid:
+  - "use reqwest::Client; \nasync fn test1() -> Result<(), reqwest::Error> {\nlet client = reqwest::Client::new();\n\
+    let resp = client.delete(\"http://httpbin.org/delete\")\n.basic_auth(\"admin\", Some(\"hardcoded-password\"\
+    ))\n.send()\n.await?;\nprintln!(\"body = {:?}\", resp);\nOk(())\n}\n"
+  - "use reqwest::Client; \nasync fn test2() -> Result<(), reqwest::Error> {\nlet client = reqwest::Client::new();\n\
+    let resp = client.put(\"http://httpbin.org/delete\")\n.bearer_auth(\"hardcoded-token\")\n.send()\n.await?;\n\
+    println!(\"body = {:?}\", resp);\nOk(())\n}"

@@ -1,0 +1,98 @@
+id: rust-no-blocking-sleep-in-async
+snapshots:
+  "async fn f() { if ready { loop { std::thread::sleep(d); break; } } }\n":
+    labels:
+    - source: std::thread::sleep(d)
+      style: primary
+      start: 33
+      end: 54
+    - source: async
+      style: secondary
+      start: 0
+      end: 5
+    - source: async fn f() { if ready { loop { std::thread::sleep(d); break; } } }
+      style: secondary
+      start: 0
+      end: 68
+  "async fn f() { std::thread::sleep(d); }\n":
+    labels:
+    - source: std::thread::sleep(d)
+      style: primary
+      start: 15
+      end: 36
+    - source: async
+      style: secondary
+      start: 0
+      end: 5
+    - source: async fn f() { std::thread::sleep(d); }
+      style: secondary
+      start: 0
+      end: 39
+  "async fn f() { tokio::spawn(async move { std::thread::sleep(d); }); }\n":
+    labels:
+    - source: std::thread::sleep(d)
+      style: primary
+      start: 41
+      end: 62
+    - source: async move { std::thread::sleep(d); }
+      style: secondary
+      start: 28
+      end: 65
+  "fn f() { let future = async move { std::thread::sleep(d); }; }\n":
+    labels:
+    - source: std::thread::sleep(d)
+      style: primary
+      start: 35
+      end: 56
+    - source: async move { std::thread::sleep(d); }
+      style: secondary
+      start: 22
+      end: 59
+  "fn f() { let future = async { std::thread::sleep(d); }; }\n":
+    labels:
+    - source: std::thread::sleep(d)
+      style: primary
+      start: 30
+      end: 51
+    - source: async { std::thread::sleep(d); }
+      style: secondary
+      start: 22
+      end: 54
+  "fn f() { let work = || async { std::thread::sleep(d); }; }\n":
+    labels:
+    - source: std::thread::sleep(d)
+      style: primary
+      start: 31
+      end: 52
+    - source: async { std::thread::sleep(d); }
+      style: secondary
+      start: 23
+      end: 55
+  "pub async fn f() { std::thread::sleep(d); }\n":
+    labels:
+    - source: std::thread::sleep(d)
+      style: primary
+      start: 19
+      end: 40
+    - source: async
+      style: secondary
+      start: 4
+      end: 9
+    - source: pub async fn f() { std::thread::sleep(d); }
+      style: secondary
+      start: 0
+      end: 43
+  "pub async unsafe fn f() { std::thread::sleep(d); }\n":
+    labels:
+    - source: std::thread::sleep(d)
+      style: primary
+      start: 26
+      end: 47
+    - source: async unsafe
+      style: secondary
+      start: 4
+      end: 16
+    - source: pub async unsafe fn f() { std::thread::sleep(d); }
+      style: secondary
+      start: 0
+      end: 50

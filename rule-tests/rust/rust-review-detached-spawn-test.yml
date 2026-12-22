@@ -1,0 +1,38 @@
+id: rust-review-detached-spawn
+valid:
+  - |
+    fn f() { let handle = tokio::spawn(async { work(); }); }
+  - |
+    fn f() { let _handle = tokio::spawn(async { work(); }); }
+  - |
+    fn f() -> Handle { tokio::spawn(async { work(); }) }
+  - |
+    fn f() -> Handle { return tokio::spawn(async { work(); }); }
+  - |
+    fn f() { handles.push(tokio::spawn(async { work(); })); }
+  - |
+    async fn f() { tokio::spawn(async { work(); }).await; }
+  - |
+    async fn f() { let _ = tokio::spawn(async { work(); }).await; }
+  - |
+    fn f() { let text = "tokio::spawn(async {});"; }
+  - |
+    fn f() { /* tokio::spawn(async {}); */ }
+  # 已知漏报：导入、其他路径和保存后丢弃。
+  - |
+    use tokio::spawn; fn f() { spawn(async { work(); }); }
+  - |
+    fn f() { tokio::task::spawn(async { work(); }); }
+  - |
+    fn f() { let handle = tokio::spawn(async { work(); }); drop(handle); }
+invalid:
+  - |
+    fn f() { tokio::spawn(async { work(); }); }
+  - |
+    fn f() { let _ = tokio::spawn(async { work(); }); }
+  - |
+    fn f() { let _: Handle = tokio::spawn(async { work(); }); }
+  - |
+    fn f() { tokio::spawn(task); }
+  - |
+    fn f() { if ready { tokio::spawn(task); } }

@@ -1,0 +1,413 @@
+id: java-no-domain-spring-import
+snapshots:
+  "package com.app.domain.model; import org.springframework.beans.factory.annotation.Autowired; class T {}\n":
+    labels:
+    - source: import org.springframework.beans.factory.annotation.Autowired;
+      style: primary
+      start: 30
+      end: 92
+    - source: package com.app.domain.model;
+      style: secondary
+      start: 0
+      end: 29
+    - source: |
+        package com.app.domain.model; import org.springframework.beans.factory.annotation.Autowired; class T {}
+      style: secondary
+      start: 0
+      end: 104
+  "package com.app.domain.model; import org.springframework.context.ApplicationContext; class T {}\n":
+    labels:
+    - source: import org.springframework.context.ApplicationContext;
+      style: primary
+      start: 30
+      end: 84
+    - source: package com.app.domain.model;
+      style: secondary
+      start: 0
+      end: 29
+    - source: |
+        package com.app.domain.model; import org.springframework.context.ApplicationContext; class T {}
+      style: secondary
+      start: 0
+      end: 96
+  "package com.app.domain.model; import org.springframework.context.support.GenericApplicationContext; class T {}\n":
+    labels:
+    - source: import org.springframework.context.support.GenericApplicationContext;
+      style: primary
+      start: 30
+      end: 99
+    - source: package com.app.domain.model;
+      style: secondary
+      start: 0
+      end: 29
+    - source: |
+        package com.app.domain.model; import org.springframework.context.support.GenericApplicationContext; class T {}
+      style: secondary
+      start: 0
+      end: 111
+  "package com.app.domain.model; import org.springframework.stereotype.Component; class T {}\n":
+    labels:
+    - source: import org.springframework.stereotype.Component;
+      style: primary
+      start: 30
+      end: 78
+    - source: package com.app.domain.model;
+      style: secondary
+      start: 0
+      end: 29
+    - source: |
+        package com.app.domain.model; import org.springframework.stereotype.Component; class T {}
+      style: secondary
+      start: 0
+      end: 90
+  "package com.app.domain.model; import org.springframework.transaction.annotation.Transactional; class T {}\n":
+    labels:
+    - source: import org.springframework.transaction.annotation.Transactional;
+      style: primary
+      start: 30
+      end: 94
+    - source: package com.app.domain.model;
+      style: secondary
+      start: 0
+      end: 29
+    - source: |
+        package com.app.domain.model; import org.springframework.transaction.annotation.Transactional; class T {}
+      style: secondary
+      start: 0
+      end: 106
+  "package com.app.domain;\nimport\n  org.springframework.stereotype.Component;\n@Component\nclass T {}\n":
+    labels:
+    - source: |-
+        import
+          org.springframework.stereotype.Component;
+      style: primary
+      start: 24
+      end: 74
+    - source: package com.app.domain;
+      style: secondary
+      start: 0
+      end: 23
+    - source: |
+        package com.app.domain;
+        import
+          org.springframework.stereotype.Component;
+        @Component
+        class T {}
+      style: secondary
+      start: 0
+      end: 97
+  "package com.app.domain; import org.springframework.*; class T {}\n":
+    labels:
+    - source: import org.springframework.*;
+      style: primary
+      start: 24
+      end: 53
+    - source: package com.app.domain;
+      style: secondary
+      start: 0
+      end: 23
+    - source: |
+        package com.app.domain; import org.springframework.*; class T {}
+      style: secondary
+      start: 0
+      end: 65
+  "package com.app.domain; import org.springframework.beans.factory.annotation.Autowired; class T {}\n":
+    labels:
+    - source: import org.springframework.beans.factory.annotation.Autowired;
+      style: primary
+      start: 24
+      end: 86
+    - source: package com.app.domain;
+      style: secondary
+      start: 0
+      end: 23
+    - source: |
+        package com.app.domain; import org.springframework.beans.factory.annotation.Autowired; class T {}
+      style: secondary
+      start: 0
+      end: 98
+  "package com.app.domain; import org.springframework.context.*; class T {}\n":
+    labels:
+    - source: import org.springframework.context.*;
+      style: primary
+      start: 24
+      end: 61
+    - source: package com.app.domain;
+      style: secondary
+      start: 0
+      end: 23
+    - source: |
+        package com.app.domain; import org.springframework.context.*; class T {}
+      style: secondary
+      start: 0
+      end: 73
+  "package com.app.domain; import org.springframework.context.ApplicationContext; class T {}\n":
+    labels:
+    - source: import org.springframework.context.ApplicationContext;
+      style: primary
+      start: 24
+      end: 78
+    - source: package com.app.domain;
+      style: secondary
+      start: 0
+      end: 23
+    - source: |
+        package com.app.domain; import org.springframework.context.ApplicationContext; class T {}
+      style: secondary
+      start: 0
+      end: 90
+  "package com.app.domain; import org.springframework.context.support.GenericApplicationContext; class T {}\n":
+    labels:
+    - source: import org.springframework.context.support.GenericApplicationContext;
+      style: primary
+      start: 24
+      end: 93
+    - source: package com.app.domain;
+      style: secondary
+      start: 0
+      end: 23
+    - source: |
+        package com.app.domain; import org.springframework.context.support.GenericApplicationContext; class T {}
+      style: secondary
+      start: 0
+      end: 105
+  "package com.app.domain; import org.springframework.stereotype.Component; class T {}\n":
+    labels:
+    - source: import org.springframework.stereotype.Component;
+      style: primary
+      start: 24
+      end: 72
+    - source: package com.app.domain;
+      style: secondary
+      start: 0
+      end: 23
+    - source: |
+        package com.app.domain; import org.springframework.stereotype.Component; class T {}
+      style: secondary
+      start: 0
+      end: 84
+  "package com.app.domain; import org.springframework.transaction.annotation.*; class T {}\n":
+    labels:
+    - source: import org.springframework.transaction.annotation.*;
+      style: primary
+      start: 24
+      end: 76
+    - source: package com.app.domain;
+      style: secondary
+      start: 0
+      end: 23
+    - source: |
+        package com.app.domain; import org.springframework.transaction.annotation.*; class T {}
+      style: secondary
+      start: 0
+      end: 88
+  "package com.app.domain; import org.springframework.transaction.annotation.Transactional; class T {}\n":
+    labels:
+    - source: import org.springframework.transaction.annotation.Transactional;
+      style: primary
+      start: 24
+      end: 88
+    - source: package com.app.domain;
+      style: secondary
+      start: 0
+      end: 23
+    - source: |
+        package com.app.domain; import org.springframework.transaction.annotation.Transactional; class T {}
+      style: secondary
+      start: 0
+      end: 100
+  "package com.app.domain; import static org.springframework.core.Ordered.*; class T {}\n":
+    labels:
+    - source: import static org.springframework.core.Ordered.*;
+      style: primary
+      start: 24
+      end: 73
+    - source: package com.app.domain;
+      style: secondary
+      start: 0
+      end: 23
+    - source: |
+        package com.app.domain; import static org.springframework.core.Ordered.*; class T {}
+      style: secondary
+      start: 0
+      end: 85
+  "package com.app.domain; import static org.springframework.core.Ordered.HIGHEST_PRECEDENCE; class T {}\n":
+    labels:
+    - source: import static org.springframework.core.Ordered.HIGHEST_PRECEDENCE;
+      style: primary
+      start: 24
+      end: 90
+    - source: package com.app.domain;
+      style: secondary
+      start: 0
+      end: 23
+    - source: |
+        package com.app.domain; import static org.springframework.core.Ordered.HIGHEST_PRECEDENCE; class T {}
+      style: secondary
+      start: 0
+      end: 102
+  "package com.app.domain; import static org.springframework.util.Assert.notNull; class T {}\n":
+    labels:
+    - source: import static org.springframework.util.Assert.notNull;
+      style: primary
+      start: 24
+      end: 78
+    - source: package com.app.domain;
+      style: secondary
+      start: 0
+      end: 23
+    - source: |
+        package com.app.domain; import static org.springframework.util.Assert.notNull; class T {}
+      style: secondary
+      start: 0
+      end: 90
+  "package com.app.feature.domain.internal; import org.springframework.beans.factory.annotation.Autowired; class T {}\n":
+    labels:
+    - source: import org.springframework.beans.factory.annotation.Autowired;
+      style: primary
+      start: 41
+      end: 103
+    - source: package com.app.feature.domain.internal;
+      style: secondary
+      start: 0
+      end: 40
+    - source: |
+        package com.app.feature.domain.internal; import org.springframework.beans.factory.annotation.Autowired; class T {}
+      style: secondary
+      start: 0
+      end: 115
+  "package com.app.feature.domain.internal; import org.springframework.context.ApplicationContext; class T {}\n":
+    labels:
+    - source: import org.springframework.context.ApplicationContext;
+      style: primary
+      start: 41
+      end: 95
+    - source: package com.app.feature.domain.internal;
+      style: secondary
+      start: 0
+      end: 40
+    - source: |
+        package com.app.feature.domain.internal; import org.springframework.context.ApplicationContext; class T {}
+      style: secondary
+      start: 0
+      end: 107
+  "package com.app.feature.domain.internal; import org.springframework.context.support.GenericApplicationContext; class T {}\n":
+    labels:
+    - source: import org.springframework.context.support.GenericApplicationContext;
+      style: primary
+      start: 41
+      end: 110
+    - source: package com.app.feature.domain.internal;
+      style: secondary
+      start: 0
+      end: 40
+    - source: |
+        package com.app.feature.domain.internal; import org.springframework.context.support.GenericApplicationContext; class T {}
+      style: secondary
+      start: 0
+      end: 122
+  "package com.app.feature.domain.internal; import org.springframework.stereotype.Component; class T {}\n":
+    labels:
+    - source: import org.springframework.stereotype.Component;
+      style: primary
+      start: 41
+      end: 89
+    - source: package com.app.feature.domain.internal;
+      style: secondary
+      start: 0
+      end: 40
+    - source: |
+        package com.app.feature.domain.internal; import org.springframework.stereotype.Component; class T {}
+      style: secondary
+      start: 0
+      end: 101
+  "package com.app.feature.domain.internal; import org.springframework.transaction.annotation.Transactional; class T {}\n":
+    labels:
+    - source: import org.springframework.transaction.annotation.Transactional;
+      style: primary
+      start: 41
+      end: 105
+    - source: package com.app.feature.domain.internal;
+      style: secondary
+      start: 0
+      end: 40
+    - source: |
+        package com.app.feature.domain.internal; import org.springframework.transaction.annotation.Transactional; class T {}
+      style: secondary
+      start: 0
+      end: 117
+  "package domain; import org.springframework.beans.factory.annotation.Autowired; class T {}\n":
+    labels:
+    - source: import org.springframework.beans.factory.annotation.Autowired;
+      style: primary
+      start: 16
+      end: 78
+    - source: package domain;
+      style: secondary
+      start: 0
+      end: 15
+    - source: |
+        package domain; import org.springframework.beans.factory.annotation.Autowired; class T {}
+      style: secondary
+      start: 0
+      end: 90
+  "package domain; import org.springframework.context.ApplicationContext; class T {}\n":
+    labels:
+    - source: import org.springframework.context.ApplicationContext;
+      style: primary
+      start: 16
+      end: 70
+    - source: package domain;
+      style: secondary
+      start: 0
+      end: 15
+    - source: |
+        package domain; import org.springframework.context.ApplicationContext; class T {}
+      style: secondary
+      start: 0
+      end: 82
+  "package domain; import org.springframework.context.support.GenericApplicationContext; class T {}\n":
+    labels:
+    - source: import org.springframework.context.support.GenericApplicationContext;
+      style: primary
+      start: 16
+      end: 85
+    - source: package domain;
+      style: secondary
+      start: 0
+      end: 15
+    - source: |
+        package domain; import org.springframework.context.support.GenericApplicationContext; class T {}
+      style: secondary
+      start: 0
+      end: 97
+  "package domain; import org.springframework.stereotype.Component; class T {}\n":
+    labels:
+    - source: import org.springframework.stereotype.Component;
+      style: primary
+      start: 16
+      end: 64
+    - source: package domain;
+      style: secondary
+      start: 0
+      end: 15
+    - source: |
+        package domain; import org.springframework.stereotype.Component; class T {}
+      style: secondary
+      start: 0
+      end: 76
+  "package domain; import org.springframework.transaction.annotation.Transactional; class T {}\n":
+    labels:
+    - source: import org.springframework.transaction.annotation.Transactional;
+      style: primary
+      start: 16
+      end: 80
+    - source: package domain;
+      style: secondary
+      start: 0
+      end: 15
+    - source: |
+        package domain; import org.springframework.transaction.annotation.Transactional; class T {}
+      style: secondary
+      start: 0
+      end: 92

@@ -1,0 +1,33 @@
+id: java-no-domain-spring-import
+language: Java
+severity: error
+message: 已采纳 Domain 解耦约定：domain 包不得导入 Spring 类型或成员，包括注解。
+note: |
+  源包按完整小写 domain 包段及子包检查，目标限定 org.springframework 包前缀。
+  仅在项目要求 Domain 与 Spring 完全解耦时启用。
+  不解析真实包/类型边界，不追踪全限定类型引用、反射或间接依赖，不自动修复。
+  必要例外说明原因，并在 import 之前指定规则抑制。
+rule:
+  all:
+    - kind: import_declaration
+    - any:
+        - pattern: import $TYPE;
+        - pattern: import $PACKAGE.*;
+        - pattern: import static $MEMBER;
+        - pattern: import static $OWNER.*;
+    - inside:
+        kind: program
+        has:
+          pattern: package $DOMAIN_PKG;
+        stopBy: end
+constraints:
+  DOMAIN_PKG:
+    regex: '(^|\.)domain(\.|$)'
+  TYPE:
+    regex: '^org\.springframework\.'
+  PACKAGE:
+    regex: '^org\.springframework(\.|$)'
+  MEMBER:
+    regex: '^org\.springframework\.[^.]+\..+$'
+  OWNER:
+    regex: '^org\.springframework\.'

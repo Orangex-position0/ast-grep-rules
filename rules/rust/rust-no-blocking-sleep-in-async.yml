@@ -1,0 +1,22 @@
+id: rust-no-blocking-sleep-in-async
+language: Rust
+severity: warning
+message: 请复核异步上下文中的阻塞 sleep，优先使用所属 runtime 的异步计时 API。
+note: |
+  只检查 std::thread::sleep 的直接调用，不追踪导入、别名和间接调用。
+  不跨越嵌套同步函数或闭包边界；不提供自动修复。
+rule:
+  pattern: std::thread::sleep($DURATION)
+  inside:
+    any:
+      - kind: async_block
+      - all:
+          - kind: function_item
+          - has:
+              kind: function_modifiers
+              regex: '\basync\b'
+    stopBy:
+      any:
+        - kind: function_item
+        - kind: closure_expression
+        - kind: async_block

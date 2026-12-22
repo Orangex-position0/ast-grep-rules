@@ -1,0 +1,49 @@
+id: java-review-unbounded-executor
+valid:
+  - |
+    class T { void f() { Executors.newScheduledThreadPool(2); } }
+  - |
+    class T { void f() { Executors.newSingleThreadScheduledExecutor(); } }
+  - |
+    class T { void f() { Executors.newVirtualThreadPerTaskExecutor(); } }
+  - |
+    class T { void f() { Executors.newWorkStealingPool(); } }
+  - |
+    class T { void f() { Executors.defaultThreadFactory(); } }
+  - |
+    class T { void f() { CustomExecutors.newFixedThreadPool(2); } }
+  - |
+    class T { String text = "Executors.newCachedThreadPool()"; }
+  - |
+    class T { void f() { /* Executors.newCachedThreadPool(); */ } }
+  # 已知漏报：static import，暂不解析来源。
+  - |
+    import static java.util.concurrent.Executors.newFixedThreadPool; class T { void f() { newFixedThreadPool(2); } }
+invalid:
+  - |
+    class T { void f() { Executors.newFixedThreadPool(2); } }
+  - |
+    class T { void f() { Executors.newFixedThreadPool(2, factory); } }
+  - |
+    class T { void f() { Executors.newSingleThreadExecutor(); } }
+  - |
+    class T { void f() { Executors.newSingleThreadExecutor(factory); } }
+  - |
+    class T { void f() { Executors.newCachedThreadPool(); } }
+  - |
+    class T { void f() { Executors.newCachedThreadPool(factory); } }
+  - |
+    class T { void f() { java.util.concurrent.Executors.newFixedThreadPool(2); } }
+  - |
+    class T { void f() { java.util.concurrent.Executors.newFixedThreadPool(2, factory); } }
+  - |
+    class T { void f() { java.util.concurrent.Executors.newSingleThreadExecutor(); } }
+  - |
+    class T { void f() { java.util.concurrent.Executors.newSingleThreadExecutor(factory); } }
+  - |
+    class T { void f() { java.util.concurrent.Executors.newCachedThreadPool(); } }
+  - |
+    class T { void f() { java.util.concurrent.Executors.newCachedThreadPool(factory); } }
+  # 已知误报：同名自定义类。
+  - |
+    class Executors { static Object newCachedThreadPool() { return null; } } class T { void f() { Executors.newCachedThreadPool(); } }

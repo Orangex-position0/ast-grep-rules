@@ -1,0 +1,29 @@
+id: java-no-empty-catch
+snapshots:
+  "class T {\n  void f() {\n    try { run(); }\n    catch (Exception e) {\n      // 有意忽略\n    }\n  }\n}\n":
+    labels:
+    - source: |-
+        catch (Exception e) {
+              // 有意忽略
+            }
+      style: primary
+      start: 46
+      end: 95
+  "class T { void f() { try { run(); } catch (Exception e) { /* 有意忽略 */ } } }":
+    labels:
+    - source: catch (Exception e) { /* 有意忽略 */ }
+      style: primary
+      start: 36
+      end: 78
+  "class T { void f() { try { run(); } catch (Exception e) {} } }":
+    labels:
+    - source: catch (Exception e) {}
+      style: primary
+      start: 36
+      end: 58
+  "class T { void f() { try { run(); } catch (IOException | SQLException e) {} } }":
+    labels:
+    - source: catch (IOException | SQLException e) {}
+      style: primary
+      start: 36
+      end: 75

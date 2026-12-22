@@ -1,0 +1,32 @@
+id: rust-review-detached-spawn
+snapshots:
+  "fn f() { if ready { tokio::spawn(task); } }\n":
+    labels:
+    - source: tokio::spawn(task);
+      style: primary
+      start: 20
+      end: 39
+  "fn f() { let _ = tokio::spawn(async { work(); }); }\n":
+    labels:
+    - source: let _ = tokio::spawn(async { work(); });
+      style: primary
+      start: 9
+      end: 49
+  "fn f() { let _: Handle = tokio::spawn(async { work(); }); }\n":
+    labels:
+    - source: "let _: Handle = tokio::spawn(async { work(); });"
+      style: primary
+      start: 9
+      end: 57
+  "fn f() { tokio::spawn(async { work(); }); }\n":
+    labels:
+    - source: tokio::spawn(async { work(); });
+      style: primary
+      start: 9
+      end: 41
+  "fn f() { tokio::spawn(task); }\n":
+    labels:
+    - source: tokio::spawn(task);
+      style: primary
+      start: 9
+      end: 28

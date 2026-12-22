@@ -1,0 +1,32 @@
+id: rust-no-tokio-unbounded-channel
+snapshots:
+  "fn f() { let (tx, rx) = tokio::sync::mpsc::unbounded_channel(); }":
+    labels:
+    - source: tokio::sync::mpsc::unbounded_channel()
+      style: primary
+      start: 24
+      end: 62
+  "fn f() { let (tx, rx) = tokio::sync::mpsc::unbounded_channel::<u8>(); }":
+    labels:
+    - source: tokio::sync::mpsc::unbounded_channel::<u8>()
+      style: primary
+      start: 24
+      end: 68
+  "mod mpsc { pub fn unbounded_channel() {} } fn f() { mpsc::unbounded_channel(); }":
+    labels:
+    - source: mpsc::unbounded_channel()
+      style: primary
+      start: 52
+      end: 77
+  "use tokio::sync::mpsc; fn f() { let (tx, rx) = mpsc::unbounded_channel(); }":
+    labels:
+    - source: mpsc::unbounded_channel()
+      style: primary
+      start: 47
+      end: 72
+  "use tokio::sync::mpsc; fn f() { let (tx, rx) = mpsc::unbounded_channel::<u8>(); }":
+    labels:
+    - source: mpsc::unbounded_channel::<u8>()
+      style: primary
+      start: 47
+      end: 78

@@ -1,0 +1,37 @@
+id: java-no-transactional-private-method
+language: Java
+severity: error
+message: proxy 模式下 private 方法的事务属性不能通过代理独立生效，请复核声明。
+note: |
+  仅在项目确认 Spring proxy 模式和 bean 扫描范围后启用，AspectJ weaving 范围不适用。
+  不判断方法是否参与外层事务，不推断 bean 注册，不自动修改可见性或注解位置。
+  简单注解名称要求显式导入，但不解析同名遮蔽。
+  抑制声明放在方法声明开始之前，包括该方法的第一条注解之前。
+rule:
+  kind: method_declaration
+  has:
+    kind: modifiers
+    all:
+      - has:
+          regex: '^private$'
+      - has:
+          matches: spring-transactional
+utils:
+  spring-transactional:
+    all:
+      - any:
+          - kind: annotation
+          - kind: marker_annotation
+      - any:
+          - has:
+              field: name
+              regex: '^org\.springframework\.transaction\.annotation\.Transactional$'
+          - all:
+              - has:
+                  field: name
+                  regex: '^Transactional$'
+              - inside:
+                  kind: program
+                  has:
+                    pattern: import org.springframework.transaction.annotation.Transactional;
+                  stopBy: end

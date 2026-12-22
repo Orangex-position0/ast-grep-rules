@@ -1,0 +1,19 @@
+id: java-no-empty-catch
+valid:
+  - 'class T { void f() { try { run(); } catch (Exception e) { throw e; } } }'
+  - 'class T { void f() { try { run(); } catch (Exception e) { logger.warn("failed", e); } } }'
+  - 'class T { void f() { try { run(); } catch (Exception e) { return; } } }'
+  - 'class T { void f() { try { run(); } finally {} } }'
+invalid:
+  - 'class T { void f() { try { run(); } catch (Exception e) {} } }'
+  - 'class T { void f() { try { run(); } catch (IOException | SQLException e) {} } }'
+  - 'class T { void f() { try { run(); } catch (Exception e) { /* 有意忽略 */ } } }'
+  - |
+    class T {
+      void f() {
+        try { run(); }
+        catch (Exception e) {
+          // 有意忽略
+        }
+      }
+    }

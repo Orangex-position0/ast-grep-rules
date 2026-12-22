@@ -1,0 +1,197 @@
+id: java-no-empty-control-body
+snapshots:
+  "class T {\n  void f() {\n    for (;;)\n      /* 有意空循环 */ ;\n  }\n}\n":
+    labels:
+    - source: |-
+        for (;;)
+              /* 有意空循环 */ ;
+      style: primary
+      start: 27
+      end: 65
+    - source: ;
+      style: secondary
+      start: 64
+      end: 65
+  "class T {\n  void f() {\n    if (ok)\n      // 有意留空仍需具名抑制。\n      ;\n  }\n}\n":
+    labels:
+    - source: |-
+        if (ok)
+              // 有意留空仍需具名抑制。
+              ;
+      style: primary
+      start: 27
+      end: 85
+    - source: ;
+      style: secondary
+      start: 84
+      end: 85
+  "class T { void f() { do /* 有意空循环 */ ; while (read()); } }\n":
+    labels:
+    - source: do /* 有意空循环 */ ; while (read());
+      style: primary
+      start: 21
+      end: 63
+    - source: ;
+      style: secondary
+      start: 46
+      end: 47
+  "class T { void f() { do; while (ok); } }\n":
+    labels:
+    - source: do; while (ok);
+      style: primary
+      start: 21
+      end: 36
+    - source: ;
+      style: secondary
+      start: 23
+      end: 24
+  "class T { void f() { for (;;); } }\n":
+    labels:
+    - source: for (;;);
+      style: primary
+      start: 21
+      end: 30
+    - source: ;
+      style: secondary
+      start: 29
+      end: 30
+  "class T { void f() { for (Object x : xs) if (ok); } }\n":
+    labels:
+    - source: if (ok);
+      style: primary
+      start: 41
+      end: 49
+    - source: ;
+      style: secondary
+      start: 48
+      end: 49
+  "class T { void f() { for (Object x : xs); } }\n":
+    labels:
+    - source: "for (Object x : xs);"
+      style: primary
+      start: 21
+      end: 41
+    - source: ;
+      style: secondary
+      start: 40
+      end: 41
+  "class T { void f() { for (int i=0; i<n; i++); } }\n":
+    labels:
+    - source: for (int i=0; i<n; i++);
+      style: primary
+      start: 21
+      end: 45
+    - source: ;
+      style: secondary
+      start: 44
+      end: 45
+  "class T { void f() { if (ok) run(); else if (other); else work(); } }\n":
+    labels:
+    - source: if (other); else work();
+      style: primary
+      start: 41
+      end: 65
+    - source: ;
+      style: secondary
+      start: 51
+      end: 52
+  "class T { void f() { if (ok) run(); else; } }\n":
+    labels:
+    - source: if (ok) run(); else;
+      style: primary
+      start: 21
+      end: 41
+    - source: ;
+      style: secondary
+      start: 40
+      end: 41
+  "class T { void f() { if (ok) while (other); } }\n":
+    labels:
+    - source: while (other);
+      style: primary
+      start: 29
+      end: 43
+    - source: ;
+      style: secondary
+      start: 42
+      end: 43
+  "class T { void f() { if (ok) {} else; } }\n":
+    labels:
+    - source: if (ok) {} else;
+      style: primary
+      start: 21
+      end: 37
+    - source: ;
+      style: secondary
+      start: 36
+      end: 37
+  "class T { void f() { if (ok); else run(); } }\n":
+    labels:
+    - source: if (ok); else run();
+      style: primary
+      start: 21
+      end: 41
+    - source: ;
+      style: secondary
+      start: 28
+      end: 29
+  "class T { void f() { if (ok); else; } }\n":
+    labels:
+    - source: if (ok); else;
+      style: primary
+      start: 21
+      end: 35
+    - source: ;
+      style: secondary
+      start: 28
+      end: 29
+  "class T { void f() { if (ok); } }\n":
+    labels:
+    - source: if (ok);
+      style: primary
+      start: 21
+      end: 29
+    - source: ;
+      style: secondary
+      start: 28
+      end: 29
+  "class T { void f() { label: while (ok); } }\n":
+    labels:
+    - source: while (ok);
+      style: primary
+      start: 28
+      end: 39
+    - source: ;
+      style: secondary
+      start: 38
+      end: 39
+  "class T { void f() { while (ok) if (other); } }\n":
+    labels:
+    - source: if (other);
+      style: primary
+      start: 32
+      end: 43
+    - source: ;
+      style: secondary
+      start: 42
+      end: 43
+  "class T { void f() { while (ok); } }\n":
+    labels:
+    - source: while (ok);
+      style: primary
+      start: 21
+      end: 32
+    - source: ;
+      style: secondary
+      start: 31
+      end: 32
+  "class T { void f() { while (read()); } }\n":
+    labels:
+    - source: while (read());
+      style: primary
+      start: 21
+      end: 36
+    - source: ;
+      style: secondary
+      start: 35
+      end: 36

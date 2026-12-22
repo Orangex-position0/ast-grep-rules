@@ -1,0 +1,80 @@
+id: java-review-unbounded-executor
+snapshots:
+  "class Executors { static Object newCachedThreadPool() { return null; } } class T { void f() { Executors.newCachedThreadPool(); } }\n":
+    labels:
+    - source: Executors.newCachedThreadPool()
+      style: primary
+      start: 94
+      end: 125
+  "class T { void f() { Executors.newCachedThreadPool(); } }\n":
+    labels:
+    - source: Executors.newCachedThreadPool()
+      style: primary
+      start: 21
+      end: 52
+  "class T { void f() { Executors.newCachedThreadPool(factory); } }\n":
+    labels:
+    - source: Executors.newCachedThreadPool(factory)
+      style: primary
+      start: 21
+      end: 59
+  "class T { void f() { Executors.newFixedThreadPool(2); } }\n":
+    labels:
+    - source: Executors.newFixedThreadPool(2)
+      style: primary
+      start: 21
+      end: 52
+  "class T { void f() { Executors.newFixedThreadPool(2, factory); } }\n":
+    labels:
+    - source: Executors.newFixedThreadPool(2, factory)
+      style: primary
+      start: 21
+      end: 61
+  "class T { void f() { Executors.newSingleThreadExecutor(); } }\n":
+    labels:
+    - source: Executors.newSingleThreadExecutor()
+      style: primary
+      start: 21
+      end: 56
+  "class T { void f() { Executors.newSingleThreadExecutor(factory); } }\n":
+    labels:
+    - source: Executors.newSingleThreadExecutor(factory)
+      style: primary
+      start: 21
+      end: 63
+  "class T { void f() { java.util.concurrent.Executors.newCachedThreadPool(); } }\n":
+    labels:
+    - source: java.util.concurrent.Executors.newCachedThreadPool()
+      style: primary
+      start: 21
+      end: 73
+  "class T { void f() { java.util.concurrent.Executors.newCachedThreadPool(factory); } }\n":
+    labels:
+    - source: java.util.concurrent.Executors.newCachedThreadPool(factory)
+      style: primary
+      start: 21
+      end: 80
+  "class T { void f() { java.util.concurrent.Executors.newFixedThreadPool(2); } }\n":
+    labels:
+    - source: java.util.concurrent.Executors.newFixedThreadPool(2)
+      style: primary
+      start: 21
+      end: 73
+  "class T { void f() { java.util.concurrent.Executors.newFixedThreadPool(2, factory); } }\n":
+    labels:
+    - source: java.util.concurrent.Executors.newFixedThreadPool(2, factory)
+      style: primary
+      start: 21
+      end: 82
+  "class T { void f() { java.util.concurrent.Executors.newSingleThreadExecutor(); } }\n":
+    labels:
+    - source: java.util.concurrent.Executors.newSingleThreadExecutor()
+      style: primary
+      start: 21
+      end: 77
+  "class T { void f() { java.util.concurrent.Executors.newSingleThreadExecutor(factory); } }\n":
+    labels:
+    - source: java.util.concurrent.Executors.newSingleThreadExecutor(factory)
+      style: primary
+      start: 21
+      end: 84

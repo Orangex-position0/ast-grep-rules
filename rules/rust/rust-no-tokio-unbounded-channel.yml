@@ -1,0 +1,14 @@
+id: rust-no-tokio-unbounded-channel
+language: Rust
+severity: warning
+message: 请确认无界 channel 是否必要，优先考虑有界 channel。
+rule:
+  any:
+    - pattern: tokio::sync::mpsc::unbounded_channel($$$ARGS)
+    - pattern: tokio::sync::mpsc::unbounded_channel::<$$$TYPES>($$$ARGS)
+    - pattern: mpsc::unbounded_channel($$$ARGS)
+    - pattern: mpsc::unbounded_channel::<$$$TYPES>($$$ARGS)
+note: |
+  无界 channel 在消费者落后时可能持续积压消息。请复核背压或容量控制机制。
+  只匹配全路径和 mpsc:: 调用；不解析 import、别名或类型来源。
+  确有外部容量控制时，说明原因并使用指定规则的抑制声明。

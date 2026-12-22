@@ -1,0 +1,96 @@
+id: java-no-empty-control-body
+valid:
+  - |
+    class T { void f() { if (ok) run(); else other(); } }
+  - |
+    class T { void f() { if (ok) {} else {} } }
+  - |
+    class T { void f() { if (ok) run(); else if (other) work(); else work(); } }
+  - |
+    class T { void f() { while (ok) run(); } }
+  - |
+    class T { void f() { while (ok) {} } }
+  - |
+    class T { void f() { for (;;) { run(); } } }
+  - |
+    class T { void f() { for (int i=0; i<n; i++) run(); } }
+  - |
+    class T { void f() { for (;;) {} } }
+  - |
+    class T { void f() { for (Object x : xs) consume(x); } }
+  - |
+    class T { void f() { for (Object x : xs) {} } }
+  - |
+    class T { void f() { do { run(); } while (ok); } }
+  - |
+    class T { void f() { do {} while (ok); } }
+  - |
+    class T { void f() { do run(); while (ok); } }
+  - |
+    class T { void f() { if (ok) {}; while (ok) {}; for (;;) {}; do {} while (ok);; } }
+  - |
+    class T { void f() { ; run(); ; } }
+  - |
+    class T { void f() { if (call()) run(); } }
+  - |
+    class T { void f() { try { work(); } finally { clean(); } } }
+  - |
+    class T { void f() { Runnable r = () -> {}; } }
+  - |
+    class T { void f() { String text = "if (ok);"; /* while (ok); */ } }
+  - |
+    class T { void f() { switch (n) { case 1: ; break; default: ; } } }
+  - |
+    class T { void f() { if (ok) { ; } while (ok) { ; } } }
+  - |
+    class T { void f() { for (int i=0, j=1; i<n; i++,j++) { run(); } } }
+invalid:
+  - |
+    class T { void f() { if (ok); } }
+  - |
+    class T { void f() { if (ok); else run(); } }
+  - |
+    class T { void f() { if (ok) run(); else; } }
+  - |
+    class T { void f() { if (ok) {} else; } }
+  - |
+    class T { void f() { if (ok); else; } }
+  - |
+    class T { void f() { while (ok); } }
+  - |
+    class T { void f() { for (int i=0; i<n; i++); } }
+  - |
+    class T { void f() { for (;;); } }
+  - |
+    class T { void f() { for (Object x : xs); } }
+  - |
+    class T { void f() { do; while (ok); } }
+  - |
+    class T { void f() { if (ok) while (other); } }
+  - |
+    class T { void f() { while (ok) if (other); } }
+  - |
+    class T { void f() { if (ok) run(); else if (other); else work(); } }
+  - |
+    class T { void f() { label: while (ok); } }
+  - |
+    class T { void f() { do /* 有意空循环 */ ; while (read()); } }
+  - |
+    class T { void f() { while (read()); } }
+  - |
+    class T {
+      void f() {
+        if (ok)
+          // 有意留空仍需具名抑制。
+          ;
+      }
+    }
+  - |
+    class T {
+      void f() {
+        for (;;)
+          /* 有意空循环 */ ;
+      }
+    }
+  - |
+    class T { void f() { for (Object x : xs) if (ok); } }

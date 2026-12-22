@@ -1,0 +1,12 @@
+id: rust-review-detached-spawn
+language: Rust
+severity: warning
+message: 请确认直接丢弃 JoinHandle 是否符合任务生命周期与结果处理要求。
+note: |
+  丢弃 JoinHandle 会分离任务，不会因此取消任务。有意分离时可说明原因并抑制。
+  只检查 tokio::spawn 的带分号独立语句和 let _；不追踪别名或后续丢弃。
+rule:
+  any:
+    - pattern: tokio::spawn($TASK);
+    - pattern: let _ = tokio::spawn($TASK);
+    - pattern: 'let _: $TYPE = tokio::spawn($TASK);'

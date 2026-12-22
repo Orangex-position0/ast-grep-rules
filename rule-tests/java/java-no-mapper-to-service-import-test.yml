@@ -1,0 +1,114 @@
+id: java-no-mapper-to-service-import
+valid:
+  - |
+    package com.app.service; import com.app.service.dto.User; class T {}
+  - |
+    package com.app.service; import com.app.service.User; class T {}
+  - |
+    package com.app.mappers; import com.app.service.User; class T {}
+  - |
+    package com.app.mymapper; import com.app.service.User; class T {}
+  - |
+    package com.app.mapper2; import com.app.service.User; class T {}
+  - |
+    package com.app.Mapper; import com.app.service.User; class T {}
+  - |
+    import com.app.service.User; class T {}
+  - |
+    package com.app.mapper; import com.app.services.User; class T {}
+  - |
+    package com.app.mapper; import com.app.Service; class T {}
+  - |
+    package com.app.mapper; import com.app.someservice.User; class T {}
+  - |
+    package com.app.mapper; import com.app.service2.User; class T {}
+  - |
+    package com.app.mapper; import com.app.api.User; class T {}
+  - |
+    package com.app.mapper; import com.app.service; class T {}
+  - |
+    package com.app.mapper; import static com.app.service.VALUE; class T {}
+  - |
+    package com.app.mapper; import static com.app.service.*; class T {}
+  - |
+    package com.app.mapper; import com.app.api.*; class T {}
+  - |
+    package com.app.mapper; class T { String text="import com.app.service.User;"; }
+  - |
+    package com.app.mapper; /* import com.app.service.User; */ class T {}
+  - |
+    /* package com.app.mapper; */ import com.app.service.User; class T {}
+  # 已知漏报：全限定类型与反射不在首版范围。
+  - |
+    package com.app.mapper; class T { com.app.service.User field; }
+  - |
+    package com.app.mapper; class T { Object f() throws Exception { return Class.forName("com.app.service.User"); } }
+invalid:
+  - |
+    package mapper; import com.app.service.UserService; class T {}
+  - |
+    package mapper; import com.app.service.dto.UserDTO; class T {}
+  - |
+    package mapper; import com.app.service.support.ServiceHelper; class T {}
+  - |
+    package mapper; import service.api.Contract; class T {}
+  # 已知边界：不区分业务前缀与第三方包。
+  - |
+    package mapper; import other.company.service.External; class T {}
+  - |
+    package com.app.mapper; import com.app.service.UserService; class T {}
+  - |
+    package com.app.mapper; import com.app.service.dto.UserDTO; class T {}
+  - |
+    package com.app.mapper; import com.app.service.support.ServiceHelper; class T {}
+  - |
+    package com.app.mapper; import service.api.Contract; class T {}
+  # 已知边界：不区分业务前缀与第三方包。
+  - |
+    package com.app.mapper; import other.company.service.External; class T {}
+  - |
+    package com.app.mapper.impl; import com.app.service.UserService; class T {}
+  - |
+    package com.app.mapper.impl; import com.app.service.dto.UserDTO; class T {}
+  - |
+    package com.app.mapper.impl; import com.app.service.support.ServiceHelper; class T {}
+  - |
+    package com.app.mapper.impl; import service.api.Contract; class T {}
+  # 已知边界：不区分业务前缀与第三方包。
+  - |
+    package com.app.mapper.impl; import other.company.service.External; class T {}
+  - |
+    package com.app.feature.mapper.internal; import com.app.service.UserService; class T {}
+  - |
+    package com.app.feature.mapper.internal; import com.app.service.dto.UserDTO; class T {}
+  - |
+    package com.app.feature.mapper.internal; import com.app.service.support.ServiceHelper; class T {}
+  - |
+    package com.app.feature.mapper.internal; import service.api.Contract; class T {}
+  # 已知边界：不区分业务前缀与第三方包。
+  - |
+    package com.app.feature.mapper.internal; import other.company.service.External; class T {}
+  - |
+    package com.app.mapper; import com.app.service.*; class T {}
+  - |
+    package com.app.mapper; import service.*; class T {}
+  - |
+    package com.app.mapper; import com.app.service.dto.*; class T {}
+  - |
+    package com.app.mapper; import static com.app.service.UserService.VALUE; class T {}
+  - |
+    package com.app.mapper; import static com.app.service.dto.UserDTO.create; class T {}
+  - |
+    package com.app.mapper; import static com.app.service.UserService.*; class T {}
+  - |
+    package com.app.mapper; import static service.UserService.*; class T {}
+  - |
+    package com.app.mapper; import static service.UserService.create; class T {}
+  - |
+    package com.app.mapper;
+    import
+      com.app.service.UserDTO;
+    class T {}
+  # 已知边界：service 也可能是小写类型名，无法解析语义。
+  - |
+    package com.app.mapper; import com.app.service.Nested; class T {}

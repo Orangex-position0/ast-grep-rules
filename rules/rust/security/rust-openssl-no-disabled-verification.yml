@@ -1,0 +1,118 @@
+# SPDX-License-Identifier: Apache-2.0
+# 改编自 ast-grep-essentials，来源和修改说明见 THIRD_PARTY_NOTICES.md。
+id: rust-openssl-no-disabled-verification
+language: Rust
+severity: warning
+message: 请复核 OpenSSL 关闭对端证书校验的配置。
+note: '参考 coderabbitai/ast-grep-essentials@7312010 的 ssl-verify-none-rust。
+
+  仅检查规则明确支持的语法，不提供完整类型或数据流分析；无自动修复。
+
+  空密码可能配合外部认证；测试凭证和特殊 TLS 场景需人工复核。
+
+  范围、例外和已知漏报见 README 的 Rust security rules 小节。'
+rule:
+  kind: call_expression
+  any:
+  - pattern: $BUILDER.set_verify(openssl::ssl::SslVerifyMode::NONE)
+  - pattern: $BUILDER.set_verify(SslVerifyMode::NONE)
+    inside:
+      stopBy: end
+      kind: source_file
+      has:
+        pattern: use openssl::ssl::SslVerifyMode;
+  - pattern: $BUILDER.set_verify($MODE::NONE)
+    inside:
+      stopBy: end
+      kind: source_file
+      has:
+        pattern: use openssl::ssl::SslVerifyMode as $MODE;
+  - pattern: $BUILDER.set_verify(openssl::ssl::SSL_VERIFY_NONE)
+    inside:
+      stopBy: end
+      follows:
+        stopBy: end
+        kind: use_declaration
+        any:
+        - pattern: use openssl;
+        - pattern: use openssl::ssl;
+        - pattern: use openssl::ssl::SSL_VERIFY_NONE;
+        - all:
+          - has:
+              stopBy: end
+              kind: use_list
+              has:
+                stopBy: end
+                kind: identifier
+                regex: ^SSL_VERIFY_NONE$
+          - has:
+              stopBy: end
+              kind: scoped_identifier
+              regex: ^openssl::ssl$
+  - pattern: $BUILDER.set_verify(ssl::SSL_VERIFY_NONE)
+    inside:
+      stopBy: end
+      follows:
+        stopBy: end
+        kind: use_declaration
+        any:
+        - pattern: use openssl::ssl;
+        - pattern: use openssl::ssl::SSL_VERIFY_NONE;
+        - all:
+          - has:
+              stopBy: end
+              kind: use_list
+              has:
+                stopBy: end
+                kind: identifier
+                regex: ^SSL_VERIFY_NONE$
+          - has:
+              stopBy: end
+              kind: scoped_identifier
+              regex: ^openssl::ssl$
+  - pattern: $BUILDER.set_verify(SSL_VERIFY_NONE)
+    inside:
+      stopBy: end
+      follows:
+        stopBy: end
+        kind: use_declaration
+        any:
+        - pattern: use openssl;
+        - pattern: use openssl::ssl;
+        - pattern: use openssl::ssl::SSL_VERIFY_NONE;
+        - all:
+          - has:
+              stopBy: end
+              kind: use_list
+              has:
+                stopBy: end
+                kind: identifier
+                regex: ^SSL_VERIFY_NONE$
+          - has:
+              stopBy: end
+              kind: scoped_identifier
+              regex: ^openssl::ssl$
+  - pattern: $BUILDER.set_verify($ALIAS)
+    inside:
+      stopBy: end
+      follows:
+        stopBy: end
+        kind: use_declaration
+        any:
+        - pattern: use openssl::ssl::SSL_VERIFY_NONE as $ALIAS;
+        - has:
+            stopBy: end
+            kind: use_list
+            has:
+              stopBy: end
+              kind: use_as_clause
+              all:
+              - has:
+                  kind: identifier
+                  field: path
+                  pattern: SSL_VERIFY_NONE
+              - has:
+                  kind: identifier
+                  field: alias
+                  pattern: $ALIAS
+  - pattern: $BUILDER.set_verify(openssl::ssl::SSL_VERIFY_NONE)

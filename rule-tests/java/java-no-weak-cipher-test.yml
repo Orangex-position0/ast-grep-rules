@@ -1,0 +1,129 @@
+id: java-no-weak-cipher
+valid:
+  - |
+    import javax.crypto.Cipher; class T { void f() { Cipher.getInstance("AES/GCM/NoPadding"); } }
+  - |
+    import javax.crypto.Cipher; class T { void f() { Cipher.getInstance("AES"); } }
+  - |
+    class T { void f() { Cipher.getInstance("DES"); } }
+  - |
+    import other.Cipher; class T { void f() { Cipher.getInstance("DES"); } }
+  - |
+    import javax.crypto.Cipher; class T { void f() { OtherCipher.getInstance("DES"); } }
+  - |
+    import javax.crypto.Cipher; class T { void f() { other.Cipher.getInstance("DES"); } }
+  - |
+    import javax.crypto.Cipher; class T { String text = "Cipher.getInstance(\"DES\")"; }
+  - |
+    class T { void f() { /* javax.crypto.Cipher.getInstance("DES"); */ } }
+  # 已知漏报：变量、常量、拼接、static/wildcard import 和转义。
+  - |
+    import javax.crypto.Cipher; class T { void f() { Cipher.getInstance(algorithm); } }
+  - |
+    import javax.crypto.Cipher; class T { static final String ALG = "DES"; void f() { Cipher.getInstance(ALG); } }
+  - |
+    import javax.crypto.Cipher; class T { void f() { Cipher.getInstance("D" + "ES"); } }
+  - |
+    import static javax.crypto.Cipher.getInstance; class T { void f() { getInstance("DES"); } }
+  - |
+    import javax.crypto.*; class T { void f() { Cipher.getInstance("DES"); } }
+  - |
+    class T { void f() { javax.crypto.Cipher.getInstance("\u0044ES"); } }
+  - |
+    class T { void f() { javax.crypto.Cipher.getInstance("DESedeWrap"); } }
+  - |
+    class T { void f() { javax.crypto.Cipher.getInstance("DESX"); } }
+  - |
+    class T { void f() { javax.crypto.Cipher.getInstance("RC40"); } }
+  - |
+    class T { void f() { javax.crypto.Cipher.getInstance("ARCFOURX"); } }
+  - |
+    class T { void f() { javax.crypto.Cipher.getInstance("AES/ECBExtra/NoPadding"); } }
+  - |
+    class T { void f() { javax.crypto.Cipher.getInstance("RSA/ECB/PKCS1Padding"); } }
+  - |
+    class T { void f() { javax.crypto.Cipher.getInstance("AES/CBC/PKCS5Padding"); } }
+  - |
+    class T { void f() { javax.crypto.Cipher.getInstance("PBEWithMD5AndDES"); } }
+  - |
+    /* import javax.crypto.Cipher; */
+    class T { void f() { Cipher.getInstance("DES"); } }
+  - |
+    class T { String text = "import javax.crypto.Cipher;"; void f() { Cipher.getInstance("DES"); } }
+  # 已知漏报：文本块不是首版支持的直接普通字符串写法。
+  - |
+    class T { void f() { javax.crypto.Cipher.getInstance("""
+    DES
+    """); } }
+invalid:
+  - |
+    class T { void f() { javax.crypto.Cipher.getInstance("DES"); } }
+  - |
+    import javax.crypto.Cipher; class T { void f() { Cipher.getInstance("DES"); } }
+  - |
+    class T { void f() { javax.crypto.Cipher.getInstance("DESede"); } }
+  - |
+    import javax.crypto.Cipher; class T { void f() { Cipher.getInstance("DESede"); } }
+  - |
+    class T { void f() { javax.crypto.Cipher.getInstance("RC4"); } }
+  - |
+    import javax.crypto.Cipher; class T { void f() { Cipher.getInstance("RC4"); } }
+  - |
+    class T { void f() { javax.crypto.Cipher.getInstance("ARCFOUR"); } }
+  - |
+    import javax.crypto.Cipher; class T { void f() { Cipher.getInstance("ARCFOUR"); } }
+  - |
+    class T { void f() { javax.crypto.Cipher.getInstance("DES/CBC/PKCS5Padding"); } }
+  - |
+    import javax.crypto.Cipher; class T { void f() { Cipher.getInstance("DES/CBC/PKCS5Padding"); } }
+  - |
+    class T { void f() { javax.crypto.Cipher.getInstance("DESede/ECB/NoPadding"); } }
+  - |
+    import javax.crypto.Cipher; class T { void f() { Cipher.getInstance("DESede/ECB/NoPadding"); } }
+  - |
+    class T { void f() { javax.crypto.Cipher.getInstance("RC4/ECB/NoPadding"); } }
+  - |
+    import javax.crypto.Cipher; class T { void f() { Cipher.getInstance("RC4/ECB/NoPadding"); } }
+  - |
+    class T { void f() { javax.crypto.Cipher.getInstance("ARCFOUR/ECB/NoPadding"); } }
+  - |
+    import javax.crypto.Cipher; class T { void f() { Cipher.getInstance("ARCFOUR/ECB/NoPadding"); } }
+  - |
+    class T { void f() { javax.crypto.Cipher.getInstance("AES/ECB/NoPadding"); } }
+  - |
+    import javax.crypto.Cipher; class T { void f() { Cipher.getInstance("AES/ECB/NoPadding"); } }
+  - |
+    class T { void f() { javax.crypto.Cipher.getInstance("AES/ECB/PKCS5Padding"); } }
+  - |
+    import javax.crypto.Cipher; class T { void f() { Cipher.getInstance("AES/ECB/PKCS5Padding"); } }
+  - |
+    class T { void f() { javax.crypto.Cipher.getInstance("dEs"); } }
+  - |
+    import javax.crypto.Cipher; class T { void f() { Cipher.getInstance("dEs"); } }
+  - |
+    class T { void f() { javax.crypto.Cipher.getInstance("dEsEdE/cBc/pKcS5Padding"); } }
+  - |
+    import javax.crypto.Cipher; class T { void f() { Cipher.getInstance("dEsEdE/cBc/pKcS5Padding"); } }
+  - |
+    class T { void f() { javax.crypto.Cipher.getInstance("aRcFoUr"); } }
+  - |
+    import javax.crypto.Cipher; class T { void f() { Cipher.getInstance("aRcFoUr"); } }
+  - |
+    class T { void f() { javax.crypto.Cipher.getInstance("rc4"); } }
+  - |
+    import javax.crypto.Cipher; class T { void f() { Cipher.getInstance("rc4"); } }
+  - |
+    class T { void f() { javax.crypto.Cipher.getInstance("aEs/eCb/nOpAdDiNg"); } }
+  - |
+    import javax.crypto.Cipher; class T { void f() { Cipher.getInstance("aEs/eCb/nOpAdDiNg"); } }
+  - |
+    class T { void f() { javax.crypto.Cipher.getInstance("DES", "SunJCE"); } }
+  - |
+    import javax.crypto.Cipher; class T { void f() { Cipher.getInstance("DES", "SunJCE"); } }
+  - |
+    class T { void f() { javax.crypto.Cipher.getInstance("DES", provider); } }
+  - |
+    import javax.crypto.Cipher; class T { void f() { Cipher.getInstance("DES", provider); } }
+  # 已知误报：显式导入不等于类型解析，同名类型遮蔽仍命中。
+  - |
+    import javax.crypto.Cipher; class T { static class Cipher { static Object getInstance(String s) { return null; } } void f() { Cipher.getInstance("DES"); } }

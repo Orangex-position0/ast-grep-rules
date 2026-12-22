@@ -1,0 +1,114 @@
+id: java-no-controller-to-mapper-import
+valid:
+  - |
+    package com.app.mapper; import com.app.mapper.dto.User; class T {}
+  - |
+    package com.app.mapper; import com.app.mapper.User; class T {}
+  - |
+    package com.app.controllers; import com.app.mapper.User; class T {}
+  - |
+    package com.app.mycontroller; import com.app.mapper.User; class T {}
+  - |
+    package com.app.controller2; import com.app.mapper.User; class T {}
+  - |
+    package com.app.Controller; import com.app.mapper.User; class T {}
+  - |
+    import com.app.mapper.User; class T {}
+  - |
+    package com.app.controller; import com.app.mappers.User; class T {}
+  - |
+    package com.app.controller; import com.app.Mapper; class T {}
+  - |
+    package com.app.controller; import com.app.somemapper.User; class T {}
+  - |
+    package com.app.controller; import com.app.mapper2.User; class T {}
+  - |
+    package com.app.controller; import com.app.api.User; class T {}
+  - |
+    package com.app.controller; import com.app.mapper; class T {}
+  - |
+    package com.app.controller; import static com.app.mapper.VALUE; class T {}
+  - |
+    package com.app.controller; import static com.app.mapper.*; class T {}
+  - |
+    package com.app.controller; import com.app.api.*; class T {}
+  - |
+    package com.app.controller; class T { String text="import com.app.mapper.User;"; }
+  - |
+    package com.app.controller; /* import com.app.mapper.User; */ class T {}
+  - |
+    /* package com.app.controller; */ import com.app.mapper.User; class T {}
+  # 已知漏报：全限定类型与反射不在首版范围。
+  - |
+    package com.app.controller; class T { com.app.mapper.User field; }
+  - |
+    package com.app.controller; class T { Object f() throws Exception { return Class.forName("com.app.mapper.User"); } }
+invalid:
+  - |
+    package controller; import com.app.mapper.UserMapper; class T {}
+  - |
+    package controller; import com.app.mapper.dto.UserDTO; class T {}
+  - |
+    package controller; import com.app.mapper.support.MapperHelper; class T {}
+  - |
+    package controller; import mapper.api.Contract; class T {}
+  # 已知边界：不区分业务前缀与第三方包。
+  - |
+    package controller; import other.company.mapper.External; class T {}
+  - |
+    package com.app.controller; import com.app.mapper.UserMapper; class T {}
+  - |
+    package com.app.controller; import com.app.mapper.dto.UserDTO; class T {}
+  - |
+    package com.app.controller; import com.app.mapper.support.MapperHelper; class T {}
+  - |
+    package com.app.controller; import mapper.api.Contract; class T {}
+  # 已知边界：不区分业务前缀与第三方包。
+  - |
+    package com.app.controller; import other.company.mapper.External; class T {}
+  - |
+    package com.app.controller.impl; import com.app.mapper.UserMapper; class T {}
+  - |
+    package com.app.controller.impl; import com.app.mapper.dto.UserDTO; class T {}
+  - |
+    package com.app.controller.impl; import com.app.mapper.support.MapperHelper; class T {}
+  - |
+    package com.app.controller.impl; import mapper.api.Contract; class T {}
+  # 已知边界：不区分业务前缀与第三方包。
+  - |
+    package com.app.controller.impl; import other.company.mapper.External; class T {}
+  - |
+    package com.app.feature.controller.internal; import com.app.mapper.UserMapper; class T {}
+  - |
+    package com.app.feature.controller.internal; import com.app.mapper.dto.UserDTO; class T {}
+  - |
+    package com.app.feature.controller.internal; import com.app.mapper.support.MapperHelper; class T {}
+  - |
+    package com.app.feature.controller.internal; import mapper.api.Contract; class T {}
+  # 已知边界：不区分业务前缀与第三方包。
+  - |
+    package com.app.feature.controller.internal; import other.company.mapper.External; class T {}
+  - |
+    package com.app.controller; import com.app.mapper.*; class T {}
+  - |
+    package com.app.controller; import mapper.*; class T {}
+  - |
+    package com.app.controller; import com.app.mapper.dto.*; class T {}
+  - |
+    package com.app.controller; import static com.app.mapper.UserMapper.VALUE; class T {}
+  - |
+    package com.app.controller; import static com.app.mapper.dto.UserDTO.create; class T {}
+  - |
+    package com.app.controller; import static com.app.mapper.UserMapper.*; class T {}
+  - |
+    package com.app.controller; import static mapper.UserMapper.*; class T {}
+  - |
+    package com.app.controller; import static mapper.UserMapper.create; class T {}
+  - |
+    package com.app.controller;
+    import
+      com.app.mapper.UserDTO;
+    class T {}
+  # 已知边界：mapper 也可能是小写类型名，无法解析语义。
+  - |
+    package com.app.controller; import com.app.mapper.Nested; class T {}

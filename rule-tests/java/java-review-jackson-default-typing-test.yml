@@ -1,0 +1,26 @@
+id: java-review-jackson-default-typing
+valid:
+  - |
+    class T { void f() { mapper.activateDefaultTyping(validator); } }
+  - |
+    class T { void f() { mapper.deactivateDefaultTyping(); } }
+  - |
+    class T { void f() { mapper.setDefaultTyping(builder); } }
+  - |
+    class T { String text = "mapper.enableDefaultTyping()"; }
+  - |
+    class T { void f() { /* mapper.enableDefaultTyping(); */ } }
+invalid:
+  - |
+    class T { void f() { mapper.enableDefaultTyping(); } }
+  - |
+    class T { void f() { mapper.enableDefaultTyping(mode); } }
+  - |
+    class T { void f() { mapper.enableDefaultTyping(mode, inclusion); } }
+  - |
+    class T { void f() { mapper.enableDefaultTypingAsProperty(mode, "@type"); } }
+  - |
+    class T { void f() { new ObjectMapper().enableDefaultTyping().registerModule(module); } }
+  # 已知误报：不解析接收者类型。
+  - |
+    class Custom { void enableDefaultTyping() {} } class T { void f(Custom c) { c.enableDefaultTyping(); } }

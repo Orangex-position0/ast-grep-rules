@@ -1,0 +1,15 @@
+id: java-review-unbounded-executor
+language: Java
+severity: warning
+message: 请复核线程池的背压与资源上限。
+note: |
+  newFixedThreadPool 和 newSingleThreadExecutor 使用无界队列；
+  newCachedThreadPool 可在无空闲线程时继续创建线程。
+  有外部容量控制时说明原因并抑制；不解析 static import 或同名类来源。
+rule:
+  pattern: $OWNER.$METHOD($$$ARGS)
+constraints:
+  OWNER:
+    regex: '^(java\.util\.concurrent\.)?Executors$'
+  METHOD:
+    regex: '^new(FixedThreadPool|SingleThreadExecutor|CachedThreadPool)$'

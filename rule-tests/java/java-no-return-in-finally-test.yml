@@ -1,0 +1,67 @@
+id: java-no-return-in-finally
+valid:
+  - |
+    class T { int f() { try { return 1; } finally { clean(); } } }
+  - |
+    class T { int f() { try { work(); } catch (Exception e) { return 1; } finally { clean(); } return 0; } }
+  - |
+    class T { int f() { return 1; } }
+  - |
+    class T { void f() { try { work(); } finally { throw new RuntimeException(); } } }
+  - |
+    class T { void f() { try { work(); } finally { java.util.function.Supplier<Integer> s = () -> { return 1; }; } } }
+  - |
+    class T { void f() { try { work(); } finally { Runnable r = () -> { return; }; r.run(); } } }
+  - |
+    class T { void f() { try { work(); } finally { Object x = new Object() { int g() { return 1; } }; } } }
+  - |
+    class T { void f() { try { work(); } finally { class Local { int g() { return 1; } } } } }
+  - |
+    class T { void f() { try { work(); } finally { class Local { Local() { return; } } } } }
+  - |
+    class T { void f() { try { work(); } finally { class Local { static int g() { return 1; } } } } }
+  - |
+    class T { void f() { try { work(); } finally { class Local { Local() { try { return; } finally { clean(); } } } } } }
+  - |
+    class T { void f() { try { work(); } finally { Runnable r = () -> { try { return; } finally { clean(); } }; } } }
+  - |
+    class T { void f() { try { work(); } finally { Object x = new Object() { int g() { try { return 1; } finally { clean(); } } }; } } }
+  - |
+    class T { void f() { try { work(); } finally { String text = "return 1;"; /* return; */ } } }
+  - |
+    class T { int f() { try { work(); } finally { class Local { java.util.function.Supplier<Integer> g() { return () -> { return 1; }; } } } return 0; } }
+  - |
+    class T { void f() { try { work(); } finally { record Local(int x) { int g() { return x; } } } } }
+  - |
+    class T { void f() { try { work(); } finally { enum Local { A; int g() { return 1; } } } } }
+invalid:
+  - |
+    class T { void f() { try { work(); } finally { return; } } }
+  - |
+    class T { int f() { try { return 1; } finally { return 2; } } }
+  - |
+    class T { int f() { try { throw new RuntimeException(); } finally { return 2; } } }
+  - |
+    class T { int f() { try { work(); } catch (Exception e) { return 1; } finally { return 2; } } }
+  - |
+    class T { int f() { try { work(); } finally { if (ready) { return 2; } } return 0; } }
+  - |
+    class T { int f() { try { work(); } finally { while (ready) { return 2; } } return 0; } }
+  - |
+    class T { void f() { try { work(); } finally { if (ready) return; } } }
+  - |
+    class T { int f() { try { work(); } finally { try { return 2; } finally { clean(); } } } }
+  - |
+    class T { int f() { try { work(); } finally { try { work(); } catch (Exception e) { return 2; } } return 0; } }
+  - |
+    class T { int f() { try { work(); } finally { try { work(); } finally { return 2; } } } }
+  - |
+    class T { void f() { try { work(); } finally { Object x = new Object() { int g() { try { work(); } finally { return 2; } } }; } } }
+  - |
+    class T { void f() { try { work(); } finally { class Local { Local() { try { work(); } finally { return; } } } } } }
+  - |
+    class T { void f() { try { work(); } finally { java.util.function.Supplier<Integer> s = () -> { try { work(); } finally { return 2; } }; } } }
+  - |
+    class T { int f() { try { work(); } finally { synchronized (this) { return 2; } } } }
+  - |
+    class T { int f() { try { work(); } finally { switch (n) { case 1: return 2; default: clean(); } } return 0; } }

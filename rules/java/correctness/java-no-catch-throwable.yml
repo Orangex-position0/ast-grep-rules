@@ -1,0 +1,14 @@
+id: java-no-catch-throwable
+language: Java
+severity: warning
+message: 请复核捕获 Throwable 的必要性，避免同时吞掉严重错误。
+note: |
+  最外层异常隔离可说明原因并指定规则抑制。
+  按语法名称检查 Throwable / java.lang.Throwable，不解析同名类型的来源。
+rule:
+  kind: catch_clause
+  has:
+    kind: catch_formal_parameter
+    has:
+      kind: catch_type
+      regex: '^(java\.lang\.)?Throwable$'

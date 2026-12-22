@@ -1,0 +1,98 @@
+id: java-no-transactional-private-method
+valid:
+  - |
+    import org.springframework.transaction.annotation.Transactional; class T { @Transactional public void save() {} }
+  - |
+    import org.springframework.transaction.annotation.Transactional; class T { @Transactional protected void save() {} }
+  - |
+    import org.springframework.transaction.annotation.Transactional; class T { @Transactional void save() {} }
+  - |
+    import org.springframework.transaction.annotation.Transactional; @Transactional class T { private void save() {} }
+  - |
+    import org.springframework.transaction.annotation.Transactional; class T { private void save() {} }
+  - |
+    class T { @Transactional private void save() {} }
+  - |
+    import other.Transactional; class T { @Transactional private void save() {} }
+  - |
+    import org.springframework.transaction.annotation.Transactional; class T { @other.Transactional private void save() {} }
+  - |
+    class T { @jakarta.transaction.Transactional private void save() {} }
+  - |
+    import jakarta.transaction.Transactional; class T { @Transactional private void save() {} }
+  - |
+    import javax.transaction.Transactional; class T { @Transactional private void save() {} }
+  # 已知漏报：通配符 import 不在首版范围内。
+  - |
+    import org.springframework.transaction.annotation.*; class T { @Transactional private void save() {} }
+  - |
+    import org.springframework.transaction.annotation.Transactional; class T { @Transactional private Object service; public void save() {} }
+  - |
+    import org.springframework.transaction.annotation.Transactional; class T { @ReadOnly private void save() {} }
+  - |
+    @org.springframework.transaction.annotation.Transactional @interface ReadOnly {} class T { @ReadOnly private void save() {} }
+  - |
+    import org.springframework.transaction.annotation.Transactional; class T { @Transactional public void outer() { class Local { private void save() {} } } }
+  - |
+    import org.springframework.transaction.annotation.Transactional; class T { @Transactional(label="private") public void save() {} }
+  - |
+    import org.springframework.transaction.annotation.Transactional; class T { @Transactional /* private */ public void save() {} }
+  - |
+    import org.springframework.transaction.annotation.Transactional; class T { @Other(text="private") @Transactional public void save() {} }
+  - |
+    class T { String text = "@org.springframework.transaction.annotation.Transactional private void save() {}"; }
+  - |
+    class T { /* @org.springframework.transaction.annotation.Transactional private void save() {} */ }
+  - |
+    /* import org.springframework.transaction.annotation.Transactional; */ class T { @Transactional private void save() {} }
+  - |
+    class T { String text = "import org.springframework.transaction.annotation.Transactional;"; @Transactional private void save() {} }
+invalid:
+  - |
+    import org.springframework.transaction.annotation.Transactional; class T { @Transactional private void save() {} }
+  - |
+    import org.springframework.transaction.annotation.Transactional; class T { @Transactional() private void save() {} }
+  - |
+    import org.springframework.transaction.annotation.Transactional; class T { @Transactional(readOnly=true) private void save() {} }
+  - |
+    import org.springframework.transaction.annotation.Transactional; class T { @Transactional(propagation=Propagation.REQUIRES_NEW) private void save() {} }
+  - |
+    import org.springframework.transaction.annotation.Transactional; class T { @Transactional(rollbackFor=Exception.class, timeout=5) private void save() {} }
+  - |
+    class T { @org.springframework.transaction.annotation.Transactional private void save() {} }
+  - |
+    class T { @org.springframework.transaction.annotation.Transactional() private void save() {} }
+  - |
+    class T { @org.springframework.transaction.annotation.Transactional(readOnly=true) private void save() {} }
+  - |
+    class T { @org.springframework.transaction.annotation.Transactional(propagation=Propagation.REQUIRES_NEW) private void save() {} }
+  - |
+    class T { @org.springframework.transaction.annotation.Transactional(rollbackFor=Exception.class, timeout=5) private void save() {} }
+  - |
+    import org.springframework.transaction.annotation.Transactional; class T { private @Transactional void save() {} }
+  - |
+    import org.springframework.transaction.annotation.Transactional; class T { private final @Transactional String save() { return "ok"; } }
+  - |
+    import org.springframework.transaction.annotation.Transactional; class T { @Other @Transactional private synchronized void save() {} }
+  - |
+    import org.springframework.transaction.annotation.Transactional; class T { @Transactional private <V> V save(V v) { return v; } }
+  - |
+    import org.springframework.transaction.annotation.Transactional; class T { @Transactional private static void save() {} }
+  - |
+    import org.springframework.transaction.annotation.Transactional; class T { @Transactional public void outer() { save(); } @Transactional private void save() {} }
+  # 已知误报：简单注解名称被同名声明遮蔽。
+  - |
+    import org.springframework.transaction.annotation.Transactional; class T { @interface Transactional {} @Transactional private void save() {} }
+  # 已知边界：不推断嵌套类是否注册为 bean。
+  - |
+    import org.springframework.transaction.annotation.Transactional; class T { static class Helper { @Transactional private void save() {} } }
+  - |
+    import org.springframework.transaction.annotation.Transactional; interface T { @Transactional private void save() {} }
+  - |
+    import org.springframework.transaction.annotation.Transactional;
+    class T {
+      @Transactional(
+        readOnly=true
+      )
+      private void save() {}
+    }

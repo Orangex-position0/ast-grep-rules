@@ -1,0 +1,11 @@
+id: java-no-empty-catch
+language: Java
+severity: error
+message: 不要使用空 catch；请处理异常或显式说明并抑制此规则。
+note: |
+  仅含注释的 catch 也视为空块。确需忽略异常时，在 catch 所在行的前一行
+  使用 ast-grep-ignore: java-no-empty-catch，并另行说明忽略原因。
+rule:
+  pattern:
+    context: 'try {} catch ($TYPE $ERR) {}'
+    selector: catch_clause

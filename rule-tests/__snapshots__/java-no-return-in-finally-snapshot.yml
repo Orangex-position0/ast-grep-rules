@@ -1,0 +1,152 @@
+id: java-no-return-in-finally
+snapshots:
+  "class T { int f() { try { return 1; } finally { return 2; } } }\n":
+    labels:
+    - source: return 2;
+      style: primary
+      start: 48
+      end: 57
+    - source: finally { return 2; }
+      style: secondary
+      start: 38
+      end: 59
+  "class T { int f() { try { throw new RuntimeException(); } finally { return 2; } } }\n":
+    labels:
+    - source: return 2;
+      style: primary
+      start: 68
+      end: 77
+    - source: finally { return 2; }
+      style: secondary
+      start: 58
+      end: 79
+  "class T { int f() { try { work(); } catch (Exception e) { return 1; } finally { return 2; } } }\n":
+    labels:
+    - source: return 2;
+      style: primary
+      start: 80
+      end: 89
+    - source: finally { return 2; }
+      style: secondary
+      start: 70
+      end: 91
+  "class T { int f() { try { work(); } finally { if (ready) { return 2; } } return 0; } }\n":
+    labels:
+    - source: return 2;
+      style: primary
+      start: 59
+      end: 68
+    - source: finally { if (ready) { return 2; } }
+      style: secondary
+      start: 36
+      end: 72
+  "class T { int f() { try { work(); } finally { switch (n) { case 1: return 2; default: clean(); } } return 0; } }\n":
+    labels:
+    - source: return 2;
+      style: primary
+      start: 67
+      end: 76
+    - source: "finally { switch (n) { case 1: return 2; default: clean(); } }"
+      style: secondary
+      start: 36
+      end: 98
+  "class T { int f() { try { work(); } finally { synchronized (this) { return 2; } } } }\n":
+    labels:
+    - source: return 2;
+      style: primary
+      start: 68
+      end: 77
+    - source: finally { synchronized (this) { return 2; } }
+      style: secondary
+      start: 36
+      end: 81
+  "class T { int f() { try { work(); } finally { try { return 2; } finally { clean(); } } } }\n":
+    labels:
+    - source: return 2;
+      style: primary
+      start: 52
+      end: 61
+    - source: finally { try { return 2; } finally { clean(); } }
+      style: secondary
+      start: 36
+      end: 86
+  "class T { int f() { try { work(); } finally { try { work(); } catch (Exception e) { return 2; } } return 0; } }\n":
+    labels:
+    - source: return 2;
+      style: primary
+      start: 84
+      end: 93
+    - source: finally { try { work(); } catch (Exception e) { return 2; } }
+      style: secondary
+      start: 36
+      end: 97
+  "class T { int f() { try { work(); } finally { try { work(); } finally { return 2; } } } }\n":
+    labels:
+    - source: return 2;
+      style: primary
+      start: 72
+      end: 81
+    - source: finally { return 2; }
+      style: secondary
+      start: 62
+      end: 83
+  "class T { int f() { try { work(); } finally { while (ready) { return 2; } } return 0; } }\n":
+    labels:
+    - source: return 2;
+      style: primary
+      start: 62
+      end: 71
+    - source: finally { while (ready) { return 2; } }
+      style: secondary
+      start: 36
+      end: 75
+  "class T { void f() { try { work(); } finally { Object x = new Object() { int g() { try { work(); } finally { return 2; } } }; } } }\n":
+    labels:
+    - source: return 2;
+      style: primary
+      start: 109
+      end: 118
+    - source: finally { return 2; }
+      style: secondary
+      start: 99
+      end: 120
+  "class T { void f() { try { work(); } finally { class Local { Local() { try { work(); } finally { return; } } } } } }\n":
+    labels:
+    - source: return;
+      style: primary
+      start: 97
+      end: 104
+    - source: finally { return; }
+      style: secondary
+      start: 87
+      end: 106
+  "class T { void f() { try { work(); } finally { if (ready) return; } } }\n":
+    labels:
+    - source: return;
+      style: primary
+      start: 58
+      end: 65
+    - source: finally { if (ready) return; }
+      style: secondary
+      start: 37
+      end: 67
+  "class T { void f() { try { work(); } finally { java.util.function.Supplier<Integer> s = () -> { try { work(); } finally { return 2; } }; } } }\n":
+    labels:
+    - source: return 2;
+      style: primary
+      start: 122
+      end: 131
+    - source: finally { return 2; }
+      style: secondary
+      start: 112
+      end: 133
+  "class T { void f() { try { work(); } finally { return; } } }\n":
+    labels:
+    - source: return;
+      style: primary
+      start: 47
+      end: 54
+    - source: finally { return; }
+      style: secondary
+      start: 37
+      end: 56

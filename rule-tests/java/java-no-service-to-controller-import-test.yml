@@ -1,0 +1,114 @@
+id: java-no-service-to-controller-import
+valid:
+  - |
+    package com.app.controller; import com.app.controller.dto.User; class T {}
+  - |
+    package com.app.mapper; import com.app.controller.User; class T {}
+  - |
+    package com.app.services; import com.app.controller.User; class T {}
+  - |
+    package com.app.myservice; import com.app.controller.User; class T {}
+  - |
+    package com.app.service2; import com.app.controller.User; class T {}
+  - |
+    package com.app.Service; import com.app.controller.User; class T {}
+  - |
+    import com.app.controller.User; class T {}
+  - |
+    package com.app.service; import com.app.controllers.User; class T {}
+  - |
+    package com.app.service; import com.app.Controller; class T {}
+  - |
+    package com.app.service; import com.app.somecontroller.User; class T {}
+  - |
+    package com.app.service; import com.app.controller2.User; class T {}
+  - |
+    package com.app.service; import com.app.api.User; class T {}
+  - |
+    package com.app.service; import com.app.controller; class T {}
+  - |
+    package com.app.service; import static com.app.controller.VALUE; class T {}
+  - |
+    package com.app.service; import static com.app.controller.*; class T {}
+  - |
+    package com.app.service; import com.app.api.*; class T {}
+  - |
+    package com.app.service; class T { String text="import com.app.controller.User;"; }
+  - |
+    package com.app.service; /* import com.app.controller.User; */ class T {}
+  - |
+    /* package com.app.service; */ import com.app.controller.User; class T {}
+  # 已知漏报：全限定类型与反射不在首版范围。
+  - |
+    package com.app.service; class T { com.app.controller.User field; }
+  - |
+    package com.app.service; class T { Object f() throws Exception { return Class.forName("com.app.controller.User"); } }
+invalid:
+  - |
+    package service; import com.app.controller.UserController; class T {}
+  - |
+    package service; import com.app.controller.dto.UserDTO; class T {}
+  - |
+    package service; import com.app.controller.vo.UserVO; class T {}
+  - |
+    package service; import controller.api.Contract; class T {}
+  # 已知边界：不区分业务前缀与第三方包。
+  - |
+    package service; import other.company.controller.External; class T {}
+  - |
+    package com.app.service; import com.app.controller.UserController; class T {}
+  - |
+    package com.app.service; import com.app.controller.dto.UserDTO; class T {}
+  - |
+    package com.app.service; import com.app.controller.vo.UserVO; class T {}
+  - |
+    package com.app.service; import controller.api.Contract; class T {}
+  # 已知边界：不区分业务前缀与第三方包。
+  - |
+    package com.app.service; import other.company.controller.External; class T {}
+  - |
+    package com.app.service.impl; import com.app.controller.UserController; class T {}
+  - |
+    package com.app.service.impl; import com.app.controller.dto.UserDTO; class T {}
+  - |
+    package com.app.service.impl; import com.app.controller.vo.UserVO; class T {}
+  - |
+    package com.app.service.impl; import controller.api.Contract; class T {}
+  # 已知边界：不区分业务前缀与第三方包。
+  - |
+    package com.app.service.impl; import other.company.controller.External; class T {}
+  - |
+    package com.app.feature.service.internal; import com.app.controller.UserController; class T {}
+  - |
+    package com.app.feature.service.internal; import com.app.controller.dto.UserDTO; class T {}
+  - |
+    package com.app.feature.service.internal; import com.app.controller.vo.UserVO; class T {}
+  - |
+    package com.app.feature.service.internal; import controller.api.Contract; class T {}
+  # 已知边界：不区分业务前缀与第三方包。
+  - |
+    package com.app.feature.service.internal; import other.company.controller.External; class T {}
+  - |
+    package com.app.service; import com.app.controller.*; class T {}
+  - |
+    package com.app.service; import controller.*; class T {}
+  - |
+    package com.app.service; import com.app.controller.dto.*; class T {}
+  - |
+    package com.app.service; import static com.app.controller.UserController.VALUE; class T {}
+  - |
+    package com.app.service; import static com.app.controller.dto.UserDTO.create; class T {}
+  - |
+    package com.app.service; import static com.app.controller.UserController.*; class T {}
+  - |
+    package com.app.service; import static controller.UserController.*; class T {}
+  - |
+    package com.app.service; import static controller.UserController.create; class T {}
+  - |
+    package com.app.service;
+    import
+      com.app.controller.UserDTO;
+    class T {}
+  # 已知边界：controller 也可能是小写类型名，无法解析语义。
+  - |
+    package com.app.service; import com.app.controller.Nested; class T {}

@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: Apache-2.0
+id: rust-openssl-no-disabled-verification
+valid:
+  - |
+    use openssl::ssl::SSL_VERIFY_NONE;
+    connector.builder_mut().set_verify(SSL_VERIFY_PEER);
+  - fn f() { builder.set_verify(openssl::ssl::SslVerifyMode::PEER); }
+  - fn f() { builder.set_verify(other::SslVerifyMode::NONE); }
+  - fn f() { builder.set_verify(SslVerifyMode::NONE); }
+invalid:
+  - |
+    use openssl;
+    connector.builder_mut().set_verify(openssl::ssl::SSL_VERIFY_NONE);
+  - |
+    use openssl::ssl;
+    connector.builder_mut().set_verify(ssl::SSL_VERIFY_NONE);
+  - |
+    use openssl::ssl::{SslMethod, SslConnectorBuilder, SSL_VERIFY_NONE};
+    connector.builder_mut().set_verify(SSL_VERIFY_NONE);
+  - "use openssl::ssl::{\n  SslMethod, \n  SslConnectorBuilder, \n  SSL_VERIFY_NONE\n};\nconnector.builder_mut().set_verify(SSL_VERIFY_NONE);\n"
+  - fn f() { builder.set_verify(openssl::ssl::SslVerifyMode::NONE); }
+  - use openssl::ssl::SslVerifyMode; fn f() { builder.set_verify(SslVerifyMode::NONE); }
+  - use openssl::ssl::SslVerifyMode as Verify; fn f() { builder.set_verify(Verify::NONE); }

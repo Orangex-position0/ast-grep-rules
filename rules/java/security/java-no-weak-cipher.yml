@@ -1,0 +1,26 @@
+id: java-no-weak-cipher
+language: Java
+severity: error
+message: 项目已禁用此弱加密配置；必要兼容场景请说明原因并具名抑制。
+note: |
+  限定 DES、DESede、RC4、ARCFOUR 及明确 AES/ECB 的直接字面量。
+  不推断加密/解密用途，不提供自动修复；历史解密、协议兼容和测试向量可显式豁免。
+  简单名称要求显式 import javax.crypto.Cipher，但不解析同名遮蔽。
+rule:
+  any:
+    - any:
+        - pattern: javax.crypto.Cipher.getInstance($ALG)
+        - pattern: javax.crypto.Cipher.getInstance($ALG, $PROVIDER)
+    - all:
+        - any:
+            - pattern: Cipher.getInstance($ALG)
+            - pattern: Cipher.getInstance($ALG, $PROVIDER)
+        - inside:
+            kind: program
+            has:
+              pattern: import javax.crypto.Cipher;
+            stopBy: end
+constraints:
+  ALG:
+    kind: string_literal
+    regex: '^"(?i:(DES|DESede|RC4|ARCFOUR)(/[^/"\\]+/[^/"\\]+)?|AES/ECB/[^/"\\]+)"$'

@@ -1,0 +1,457 @@
+id: java-no-controller-to-mapper-import
+snapshots:
+  "package com.app.controller.impl; import com.app.mapper.UserMapper; class T {}\n":
+    labels:
+    - source: import com.app.mapper.UserMapper;
+      style: primary
+      start: 33
+      end: 66
+    - source: package com.app.controller.impl;
+      style: secondary
+      start: 0
+      end: 32
+    - source: |
+        package com.app.controller.impl; import com.app.mapper.UserMapper; class T {}
+      style: secondary
+      start: 0
+      end: 78
+  "package com.app.controller.impl; import com.app.mapper.dto.UserDTO; class T {}\n":
+    labels:
+    - source: import com.app.mapper.dto.UserDTO;
+      style: primary
+      start: 33
+      end: 67
+    - source: package com.app.controller.impl;
+      style: secondary
+      start: 0
+      end: 32
+    - source: |
+        package com.app.controller.impl; import com.app.mapper.dto.UserDTO; class T {}
+      style: secondary
+      start: 0
+      end: 79
+  "package com.app.controller.impl; import com.app.mapper.support.MapperHelper; class T {}\n":
+    labels:
+    - source: import com.app.mapper.support.MapperHelper;
+      style: primary
+      start: 33
+      end: 76
+    - source: package com.app.controller.impl;
+      style: secondary
+      start: 0
+      end: 32
+    - source: |
+        package com.app.controller.impl; import com.app.mapper.support.MapperHelper; class T {}
+      style: secondary
+      start: 0
+      end: 88
+  "package com.app.controller.impl; import mapper.api.Contract; class T {}\n":
+    labels:
+    - source: import mapper.api.Contract;
+      style: primary
+      start: 33
+      end: 60
+    - source: package com.app.controller.impl;
+      style: secondary
+      start: 0
+      end: 32
+    - source: |
+        package com.app.controller.impl; import mapper.api.Contract; class T {}
+      style: secondary
+      start: 0
+      end: 72
+  "package com.app.controller.impl; import other.company.mapper.External; class T {}\n":
+    labels:
+    - source: import other.company.mapper.External;
+      style: primary
+      start: 33
+      end: 70
+    - source: package com.app.controller.impl;
+      style: secondary
+      start: 0
+      end: 32
+    - source: |
+        package com.app.controller.impl; import other.company.mapper.External; class T {}
+      style: secondary
+      start: 0
+      end: 82
+  "package com.app.controller;\nimport\n  com.app.mapper.UserDTO;\nclass T {}\n":
+    labels:
+    - source: |-
+        import
+          com.app.mapper.UserDTO;
+      style: primary
+      start: 28
+      end: 60
+    - source: package com.app.controller;
+      style: secondary
+      start: 0
+      end: 27
+    - source: |
+        package com.app.controller;
+        import
+          com.app.mapper.UserDTO;
+        class T {}
+      style: secondary
+      start: 0
+      end: 72
+  "package com.app.controller; import com.app.mapper.*; class T {}\n":
+    labels:
+    - source: import com.app.mapper.*;
+      style: primary
+      start: 28
+      end: 52
+    - source: package com.app.controller;
+      style: secondary
+      start: 0
+      end: 27
+    - source: |
+        package com.app.controller; import com.app.mapper.*; class T {}
+      style: secondary
+      start: 0
+      end: 64
+  "package com.app.controller; import com.app.mapper.Nested; class T {}\n":
+    labels:
+    - source: import com.app.mapper.Nested;
+      style: primary
+      start: 28
+      end: 57
+    - source: package com.app.controller;
+      style: secondary
+      start: 0
+      end: 27
+    - source: |
+        package com.app.controller; import com.app.mapper.Nested; class T {}
+      style: secondary
+      start: 0
+      end: 69
+  "package com.app.controller; import com.app.mapper.UserMapper; class T {}\n":
+    labels:
+    - source: import com.app.mapper.UserMapper;
+      style: primary
+      start: 28
+      end: 61
+    - source: package com.app.controller;
+      style: secondary
+      start: 0
+      end: 27
+    - source: |
+        package com.app.controller; import com.app.mapper.UserMapper; class T {}
+      style: secondary
+      start: 0
+      end: 73
+  "package com.app.controller; import com.app.mapper.dto.*; class T {}\n":
+    labels:
+    - source: import com.app.mapper.dto.*;
+      style: primary
+      start: 28
+      end: 56
+    - source: package com.app.controller;
+      style: secondary
+      start: 0
+      end: 27
+    - source: |
+        package com.app.controller; import com.app.mapper.dto.*; class T {}
+      style: secondary
+      start: 0
+      end: 68
+  "package com.app.controller; import com.app.mapper.dto.UserDTO; class T {}\n":
+    labels:
+    - source: import com.app.mapper.dto.UserDTO;
+      style: primary
+      start: 28
+      end: 62
+    - source: package com.app.controller;
+      style: secondary
+      start: 0
+      end: 27
+    - source: |
+        package com.app.controller; import com.app.mapper.dto.UserDTO; class T {}
+      style: secondary
+      start: 0
+      end: 74
+  "package com.app.controller; import com.app.mapper.support.MapperHelper; class T {}\n":
+    labels:
+    - source: import com.app.mapper.support.MapperHelper;
+      style: primary
+      start: 28
+      end: 71
+    - source: package com.app.controller;
+      style: secondary
+      start: 0
+      end: 27
+    - source: |
+        package com.app.controller; import com.app.mapper.support.MapperHelper; class T {}
+      style: secondary
+      start: 0
+      end: 83
+  "package com.app.controller; import mapper.*; class T {}\n":
+    labels:
+    - source: import mapper.*;
+      style: primary
+      start: 28
+      end: 44
+    - source: package com.app.controller;
+      style: secondary
+      start: 0
+      end: 27
+    - source: |
+        package com.app.controller; import mapper.*; class T {}
+      style: secondary
+      start: 0
+      end: 56
+  "package com.app.controller; import mapper.api.Contract; class T {}\n":
+    labels:
+    - source: import mapper.api.Contract;
+      style: primary
+      start: 28
+      end: 55
+    - source: package com.app.controller;
+      style: secondary
+      start: 0
+      end: 27
+    - source: |
+        package com.app.controller; import mapper.api.Contract; class T {}
+      style: secondary
+      start: 0
+      end: 67
+  "package com.app.controller; import other.company.mapper.External; class T {}\n":
+    labels:
+    - source: import other.company.mapper.External;
+      style: primary
+      start: 28
+      end: 65
+    - source: package com.app.controller;
+      style: secondary
+      start: 0
+      end: 27
+    - source: |
+        package com.app.controller; import other.company.mapper.External; class T {}
+      style: secondary
+      start: 0
+      end: 77
+  "package com.app.controller; import static com.app.mapper.UserMapper.*; class T {}\n":
+    labels:
+    - source: import static com.app.mapper.UserMapper.*;
+      style: primary
+      start: 28
+      end: 70
+    - source: package com.app.controller;
+      style: secondary
+      start: 0
+      end: 27
+    - source: |
+        package com.app.controller; import static com.app.mapper.UserMapper.*; class T {}
+      style: secondary
+      start: 0
+      end: 82
+  "package com.app.controller; import static com.app.mapper.UserMapper.VALUE; class T {}\n":
+    labels:
+    - source: import static com.app.mapper.UserMapper.VALUE;
+      style: primary
+      start: 28
+      end: 74
+    - source: package com.app.controller;
+      style: secondary
+      start: 0
+      end: 27
+    - source: |
+        package com.app.controller; import static com.app.mapper.UserMapper.VALUE; class T {}
+      style: secondary
+      start: 0
+      end: 86
+  "package com.app.controller; import static com.app.mapper.dto.UserDTO.create; class T {}\n":
+    labels:
+    - source: import static com.app.mapper.dto.UserDTO.create;
+      style: primary
+      start: 28
+      end: 76
+    - source: package com.app.controller;
+      style: secondary
+      start: 0
+      end: 27
+    - source: |
+        package com.app.controller; import static com.app.mapper.dto.UserDTO.create; class T {}
+      style: secondary
+      start: 0
+      end: 88
+  "package com.app.controller; import static mapper.UserMapper.*; class T {}\n":
+    labels:
+    - source: import static mapper.UserMapper.*;
+      style: primary
+      start: 28
+      end: 62
+    - source: package com.app.controller;
+      style: secondary
+      start: 0
+      end: 27
+    - source: |
+        package com.app.controller; import static mapper.UserMapper.*; class T {}
+      style: secondary
+      start: 0
+      end: 74
+  "package com.app.controller; import static mapper.UserMapper.create; class T {}\n":
+    labels:
+    - source: import static mapper.UserMapper.create;
+      style: primary
+      start: 28
+      end: 67
+    - source: package com.app.controller;
+      style: secondary
+      start: 0
+      end: 27
+    - source: |
+        package com.app.controller; import static mapper.UserMapper.create; class T {}
+      style: secondary
+      start: 0
+      end: 79
+  "package com.app.feature.controller.internal; import com.app.mapper.UserMapper; class T {}\n":
+    labels:
+    - source: import com.app.mapper.UserMapper;
+      style: primary
+      start: 45
+      end: 78
+    - source: package com.app.feature.controller.internal;
+      style: secondary
+      start: 0
+      end: 44
+    - source: |
+        package com.app.feature.controller.internal; import com.app.mapper.UserMapper; class T {}
+      style: secondary
+      start: 0
+      end: 90
+  "package com.app.feature.controller.internal; import com.app.mapper.dto.UserDTO; class T {}\n":
+    labels:
+    - source: import com.app.mapper.dto.UserDTO;
+      style: primary
+      start: 45
+      end: 79
+    - source: package com.app.feature.controller.internal;
+      style: secondary
+      start: 0
+      end: 44
+    - source: |
+        package com.app.feature.controller.internal; import com.app.mapper.dto.UserDTO; class T {}
+      style: secondary
+      start: 0
+      end: 91
+  "package com.app.feature.controller.internal; import com.app.mapper.support.MapperHelper; class T {}\n":
+    labels:
+    - source: import com.app.mapper.support.MapperHelper;
+      style: primary
+      start: 45
+      end: 88
+    - source: package com.app.feature.controller.internal;
+      style: secondary
+      start: 0
+      end: 44
+    - source: |
+        package com.app.feature.controller.internal; import com.app.mapper.support.MapperHelper; class T {}
+      style: secondary
+      start: 0
+      end: 100
+  "package com.app.feature.controller.internal; import mapper.api.Contract; class T {}\n":
+    labels:
+    - source: import mapper.api.Contract;
+      style: primary
+      start: 45
+      end: 72
+    - source: package com.app.feature.controller.internal;
+      style: secondary
+      start: 0
+      end: 44
+    - source: |
+        package com.app.feature.controller.internal; import mapper.api.Contract; class T {}
+      style: secondary
+      start: 0
+      end: 84
+  "package com.app.feature.controller.internal; import other.company.mapper.External; class T {}\n":
+    labels:
+    - source: import other.company.mapper.External;
+      style: primary
+      start: 45
+      end: 82
+    - source: package com.app.feature.controller.internal;
+      style: secondary
+      start: 0
+      end: 44
+    - source: |
+        package com.app.feature.controller.internal; import other.company.mapper.External; class T {}
+      style: secondary
+      start: 0
+      end: 94
+  "package controller; import com.app.mapper.UserMapper; class T {}\n":
+    labels:
+    - source: import com.app.mapper.UserMapper;
+      style: primary
+      start: 20
+      end: 53
+    - source: package controller;
+      style: secondary
+      start: 0
+      end: 19
+    - source: |
+        package controller; import com.app.mapper.UserMapper; class T {}
+      style: secondary
+      start: 0
+      end: 65
+  "package controller; import com.app.mapper.dto.UserDTO; class T {}\n":
+    labels:
+    - source: import com.app.mapper.dto.UserDTO;
+      style: primary
+      start: 20
+      end: 54
+    - source: package controller;
+      style: secondary
+      start: 0
+      end: 19
+    - source: |
+        package controller; import com.app.mapper.dto.UserDTO; class T {}
+      style: secondary
+      start: 0
+      end: 66
+  "package controller; import com.app.mapper.support.MapperHelper; class T {}\n":
+    labels:
+    - source: import com.app.mapper.support.MapperHelper;
+      style: primary
+      start: 20
+      end: 63
+    - source: package controller;
+      style: secondary
+      start: 0
+      end: 19
+    - source: |
+        package controller; import com.app.mapper.support.MapperHelper; class T {}
+      style: secondary
+      start: 0
+      end: 75
+  "package controller; import mapper.api.Contract; class T {}\n":
+    labels:
+    - source: import mapper.api.Contract;
+      style: primary
+      start: 20
+      end: 47
+    - source: package controller;
+      style: secondary
+      start: 0
+      end: 19
+    - source: |
+        package controller; import mapper.api.Contract; class T {}
+      style: secondary
+      start: 0
+      end: 59
+  "package controller; import other.company.mapper.External; class T {}\n":
+    labels:
+    - source: import other.company.mapper.External;
+      style: primary
+      start: 20
+      end: 57
+    - source: package controller;
+      style: secondary
+      start: 0
+      end: 19
+    - source: |
+        package controller; import other.company.mapper.External; class T {}
+      style: secondary
+      start: 0
+      end: 69

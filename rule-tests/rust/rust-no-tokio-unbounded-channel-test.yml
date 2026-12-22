@@ -1,0 +1,14 @@
+id: rust-no-tokio-unbounded-channel
+valid:
+  - 'fn f() { let (tx, rx) = tokio::sync::mpsc::channel::<u8>(32); }'
+  - 'use tokio::sync::mpsc; fn f() { let (tx, rx) = mpsc::channel::<u8>(32); }'
+  # 已知漏报：直接导入和模块别名暂不匹配，不代表这些用法已通过规范检查。
+  - 'use tokio::sync::mpsc::unbounded_channel; fn f() { let _ = unbounded_channel::<u8>(); }'
+  - 'use tokio::sync::mpsc as queue; fn f() { let _ = queue::unbounded_channel::<u8>(); }'
+invalid:
+  - 'fn f() { let (tx, rx) = tokio::sync::mpsc::unbounded_channel(); }'
+  - 'fn f() { let (tx, rx) = tokio::sync::mpsc::unbounded_channel::<u8>(); }'
+  - 'use tokio::sync::mpsc; fn f() { let (tx, rx) = mpsc::unbounded_channel(); }'
+  - 'use tokio::sync::mpsc; fn f() { let (tx, rx) = mpsc::unbounded_channel::<u8>(); }'
+  # 已知误报：不解析 mpsc 的真实来源，暂保留当前命中行为。
+  - 'mod mpsc { pub fn unbounded_channel() {} } fn f() { mpsc::unbounded_channel(); }'

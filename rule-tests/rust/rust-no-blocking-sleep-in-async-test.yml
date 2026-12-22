@@ -1,0 +1,45 @@
+id: rust-no-blocking-sleep-in-async
+valid:
+  - |
+    fn f() { std::thread::sleep(d); }
+  - |
+    async fn f() { tokio::time::sleep(d).await; }
+  - |
+    async fn f() { fn nested() { std::thread::sleep(d); } }
+  - |
+    async fn f() { let work = || { std::thread::sleep(d); }; work(); }
+  - |
+    async fn f() { let work = || std::thread::sleep(d); work(); }
+  - |
+    async fn f() { tokio::task::spawn_blocking(move || { std::thread::sleep(d); }).await; }
+  - |
+    async fn f() { let text = "std::thread::sleep(d)"; }
+  - |
+    async fn f() { /* std::thread::sleep(d); */ }
+  # 已知漏报：直接导入、别名及间接调用。
+  - |
+    use std::thread::sleep; async fn f() { sleep(d); }
+  - |
+    use std::thread as worker; async fn f() { worker::sleep(d); }
+  - |
+    fn blocking() { std::thread::sleep(d); } async fn f() { blocking(); }
+  # 已知漏报：异步闭包没有 async 块，不在当前作用域范围内。
+  - |
+    fn f() { let work = async || { std::thread::sleep(d); }; }
+invalid:
+  - |
+    async fn f() { std::thread::sleep(d); }
+  - |
+    pub async fn f() { std::thread::sleep(d); }
+  - |
+    pub async unsafe fn f() { std::thread::sleep(d); }
+  - |
+    fn f() { let future = async { std::thread::sleep(d); }; }
+  - |
+    fn f() { let future = async move { std::thread::sleep(d); }; }
+  - |
+    async fn f() { if ready { loop { std::thread::sleep(d); break; } } }
+  - |
+    async fn f() { tokio::spawn(async move { std::thread::sleep(d); }); }
+  - |
+    fn f() { let work = || async { std::thread::sleep(d); }; }

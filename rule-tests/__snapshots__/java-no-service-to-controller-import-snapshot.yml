@@ -1,0 +1,457 @@
+id: java-no-service-to-controller-import
+snapshots:
+  "package com.app.feature.service.internal; import com.app.controller.UserController; class T {}\n":
+    labels:
+    - source: import com.app.controller.UserController;
+      style: primary
+      start: 42
+      end: 83
+    - source: package com.app.feature.service.internal;
+      style: secondary
+      start: 0
+      end: 41
+    - source: |
+        package com.app.feature.service.internal; import com.app.controller.UserController; class T {}
+      style: secondary
+      start: 0
+      end: 95
+  "package com.app.feature.service.internal; import com.app.controller.dto.UserDTO; class T {}\n":
+    labels:
+    - source: import com.app.controller.dto.UserDTO;
+      style: primary
+      start: 42
+      end: 80
+    - source: package com.app.feature.service.internal;
+      style: secondary
+      start: 0
+      end: 41
+    - source: |
+        package com.app.feature.service.internal; import com.app.controller.dto.UserDTO; class T {}
+      style: secondary
+      start: 0
+      end: 92
+  "package com.app.feature.service.internal; import com.app.controller.vo.UserVO; class T {}\n":
+    labels:
+    - source: import com.app.controller.vo.UserVO;
+      style: primary
+      start: 42
+      end: 78
+    - source: package com.app.feature.service.internal;
+      style: secondary
+      start: 0
+      end: 41
+    - source: |
+        package com.app.feature.service.internal; import com.app.controller.vo.UserVO; class T {}
+      style: secondary
+      start: 0
+      end: 90
+  "package com.app.feature.service.internal; import controller.api.Contract; class T {}\n":
+    labels:
+    - source: import controller.api.Contract;
+      style: primary
+      start: 42
+      end: 73
+    - source: package com.app.feature.service.internal;
+      style: secondary
+      start: 0
+      end: 41
+    - source: |
+        package com.app.feature.service.internal; import controller.api.Contract; class T {}
+      style: secondary
+      start: 0
+      end: 85
+  "package com.app.feature.service.internal; import other.company.controller.External; class T {}\n":
+    labels:
+    - source: import other.company.controller.External;
+      style: primary
+      start: 42
+      end: 83
+    - source: package com.app.feature.service.internal;
+      style: secondary
+      start: 0
+      end: 41
+    - source: |
+        package com.app.feature.service.internal; import other.company.controller.External; class T {}
+      style: secondary
+      start: 0
+      end: 95
+  "package com.app.service.impl; import com.app.controller.UserController; class T {}\n":
+    labels:
+    - source: import com.app.controller.UserController;
+      style: primary
+      start: 30
+      end: 71
+    - source: package com.app.service.impl;
+      style: secondary
+      start: 0
+      end: 29
+    - source: |
+        package com.app.service.impl; import com.app.controller.UserController; class T {}
+      style: secondary
+      start: 0
+      end: 83
+  "package com.app.service.impl; import com.app.controller.dto.UserDTO; class T {}\n":
+    labels:
+    - source: import com.app.controller.dto.UserDTO;
+      style: primary
+      start: 30
+      end: 68
+    - source: package com.app.service.impl;
+      style: secondary
+      start: 0
+      end: 29
+    - source: |
+        package com.app.service.impl; import com.app.controller.dto.UserDTO; class T {}
+      style: secondary
+      start: 0
+      end: 80
+  "package com.app.service.impl; import com.app.controller.vo.UserVO; class T {}\n":
+    labels:
+    - source: import com.app.controller.vo.UserVO;
+      style: primary
+      start: 30
+      end: 66
+    - source: package com.app.service.impl;
+      style: secondary
+      start: 0
+      end: 29
+    - source: |
+        package com.app.service.impl; import com.app.controller.vo.UserVO; class T {}
+      style: secondary
+      start: 0
+      end: 78
+  "package com.app.service.impl; import controller.api.Contract; class T {}\n":
+    labels:
+    - source: import controller.api.Contract;
+      style: primary
+      start: 30
+      end: 61
+    - source: package com.app.service.impl;
+      style: secondary
+      start: 0
+      end: 29
+    - source: |
+        package com.app.service.impl; import controller.api.Contract; class T {}
+      style: secondary
+      start: 0
+      end: 73
+  "package com.app.service.impl; import other.company.controller.External; class T {}\n":
+    labels:
+    - source: import other.company.controller.External;
+      style: primary
+      start: 30
+      end: 71
+    - source: package com.app.service.impl;
+      style: secondary
+      start: 0
+      end: 29
+    - source: |
+        package com.app.service.impl; import other.company.controller.External; class T {}
+      style: secondary
+      start: 0
+      end: 83
+  "package com.app.service;\nimport\n  com.app.controller.UserDTO;\nclass T {}\n":
+    labels:
+    - source: |-
+        import
+          com.app.controller.UserDTO;
+      style: primary
+      start: 25
+      end: 61
+    - source: package com.app.service;
+      style: secondary
+      start: 0
+      end: 24
+    - source: |
+        package com.app.service;
+        import
+          com.app.controller.UserDTO;
+        class T {}
+      style: secondary
+      start: 0
+      end: 73
+  "package com.app.service; import com.app.controller.*; class T {}\n":
+    labels:
+    - source: import com.app.controller.*;
+      style: primary
+      start: 25
+      end: 53
+    - source: package com.app.service;
+      style: secondary
+      start: 0
+      end: 24
+    - source: |
+        package com.app.service; import com.app.controller.*; class T {}
+      style: secondary
+      start: 0
+      end: 65
+  "package com.app.service; import com.app.controller.Nested; class T {}\n":
+    labels:
+    - source: import com.app.controller.Nested;
+      style: primary
+      start: 25
+      end: 58
+    - source: package com.app.service;
+      style: secondary
+      start: 0
+      end: 24
+    - source: |
+        package com.app.service; import com.app.controller.Nested; class T {}
+      style: secondary
+      start: 0
+      end: 70
+  "package com.app.service; import com.app.controller.UserController; class T {}\n":
+    labels:
+    - source: import com.app.controller.UserController;
+      style: primary
+      start: 25
+      end: 66
+    - source: package com.app.service;
+      style: secondary
+      start: 0
+      end: 24
+    - source: |
+        package com.app.service; import com.app.controller.UserController; class T {}
+      style: secondary
+      start: 0
+      end: 78
+  "package com.app.service; import com.app.controller.dto.*; class T {}\n":
+    labels:
+    - source: import com.app.controller.dto.*;
+      style: primary
+      start: 25
+      end: 57
+    - source: package com.app.service;
+      style: secondary
+      start: 0
+      end: 24
+    - source: |
+        package com.app.service; import com.app.controller.dto.*; class T {}
+      style: secondary
+      start: 0
+      end: 69
+  "package com.app.service; import com.app.controller.dto.UserDTO; class T {}\n":
+    labels:
+    - source: import com.app.controller.dto.UserDTO;
+      style: primary
+      start: 25
+      end: 63
+    - source: package com.app.service;
+      style: secondary
+      start: 0
+      end: 24
+    - source: |
+        package com.app.service; import com.app.controller.dto.UserDTO; class T {}
+      style: secondary
+      start: 0
+      end: 75
+  "package com.app.service; import com.app.controller.vo.UserVO; class T {}\n":
+    labels:
+    - source: import com.app.controller.vo.UserVO;
+      style: primary
+      start: 25
+      end: 61
+    - source: package com.app.service;
+      style: secondary
+      start: 0
+      end: 24
+    - source: |
+        package com.app.service; import com.app.controller.vo.UserVO; class T {}
+      style: secondary
+      start: 0
+      end: 73
+  "package com.app.service; import controller.*; class T {}\n":
+    labels:
+    - source: import controller.*;
+      style: primary
+      start: 25
+      end: 45
+    - source: package com.app.service;
+      style: secondary
+      start: 0
+      end: 24
+    - source: |
+        package com.app.service; import controller.*; class T {}
+      style: secondary
+      start: 0
+      end: 57
+  "package com.app.service; import controller.api.Contract; class T {}\n":
+    labels:
+    - source: import controller.api.Contract;
+      style: primary
+      start: 25
+      end: 56
+    - source: package com.app.service;
+      style: secondary
+      start: 0
+      end: 24
+    - source: |
+        package com.app.service; import controller.api.Contract; class T {}
+      style: secondary
+      start: 0
+      end: 68
+  "package com.app.service; import other.company.controller.External; class T {}\n":
+    labels:
+    - source: import other.company.controller.External;
+      style: primary
+      start: 25
+      end: 66
+    - source: package com.app.service;
+      style: secondary
+      start: 0
+      end: 24
+    - source: |
+        package com.app.service; import other.company.controller.External; class T {}
+      style: secondary
+      start: 0
+      end: 78
+  "package com.app.service; import static com.app.controller.UserController.*; class T {}\n":
+    labels:
+    - source: import static com.app.controller.UserController.*;
+      style: primary
+      start: 25
+      end: 75
+    - source: package com.app.service;
+      style: secondary
+      start: 0
+      end: 24
+    - source: |
+        package com.app.service; import static com.app.controller.UserController.*; class T {}
+      style: secondary
+      start: 0
+      end: 87
+  "package com.app.service; import static com.app.controller.UserController.VALUE; class T {}\n":
+    labels:
+    - source: import static com.app.controller.UserController.VALUE;
+      style: primary
+      start: 25
+      end: 79
+    - source: package com.app.service;
+      style: secondary
+      start: 0
+      end: 24
+    - source: |
+        package com.app.service; import static com.app.controller.UserController.VALUE; class T {}
+      style: secondary
+      start: 0
+      end: 91
+  "package com.app.service; import static com.app.controller.dto.UserDTO.create; class T {}\n":
+    labels:
+    - source: import static com.app.controller.dto.UserDTO.create;
+      style: primary
+      start: 25
+      end: 77
+    - source: package com.app.service;
+      style: secondary
+      start: 0
+      end: 24
+    - source: |
+        package com.app.service; import static com.app.controller.dto.UserDTO.create; class T {}
+      style: secondary
+      start: 0
+      end: 89
+  "package com.app.service; import static controller.UserController.*; class T {}\n":
+    labels:
+    - source: import static controller.UserController.*;
+      style: primary
+      start: 25
+      end: 67
+    - source: package com.app.service;
+      style: secondary
+      start: 0
+      end: 24
+    - source: |
+        package com.app.service; import static controller.UserController.*; class T {}
+      style: secondary
+      start: 0
+      end: 79
+  "package com.app.service; import static controller.UserController.create; class T {}\n":
+    labels:
+    - source: import static controller.UserController.create;
+      style: primary
+      start: 25
+      end: 72
+    - source: package com.app.service;
+      style: secondary
+      start: 0
+      end: 24
+    - source: |
+        package com.app.service; import static controller.UserController.create; class T {}
+      style: secondary
+      start: 0
+      end: 84
+  "package service; import com.app.controller.UserController; class T {}\n":
+    labels:
+    - source: import com.app.controller.UserController;
+      style: primary
+      start: 17
+      end: 58
+    - source: package service;
+      style: secondary
+      start: 0
+      end: 16
+    - source: |
+        package service; import com.app.controller.UserController; class T {}
+      style: secondary
+      start: 0
+      end: 70
+  "package service; import com.app.controller.dto.UserDTO; class T {}\n":
+    labels:
+    - source: import com.app.controller.dto.UserDTO;
+      style: primary
+      start: 17
+      end: 55
+    - source: package service;
+      style: secondary
+      start: 0
+      end: 16
+    - source: |
+        package service; import com.app.controller.dto.UserDTO; class T {}
+      style: secondary
+      start: 0
+      end: 67
+  "package service; import com.app.controller.vo.UserVO; class T {}\n":
+    labels:
+    - source: import com.app.controller.vo.UserVO;
+      style: primary
+      start: 17
+      end: 53
+    - source: package service;
+      style: secondary
+      start: 0
+      end: 16
+    - source: |
+        package service; import com.app.controller.vo.UserVO; class T {}
+      style: secondary
+      start: 0
+      end: 65
+  "package service; import controller.api.Contract; class T {}\n":
+    labels:
+    - source: import controller.api.Contract;
+      style: primary
+      start: 17
+      end: 48
+    - source: package service;
+      style: secondary
+      start: 0
+      end: 16
+    - source: |
+        package service; import controller.api.Contract; class T {}
+      style: secondary
+      start: 0
+      end: 60
+  "package service; import other.company.controller.External; class T {}\n":
+    labels:
+    - source: import other.company.controller.External;
+      style: primary
+      start: 17
+      end: 58
+    - source: package service;
+      style: secondary
+      start: 0
+      end: 16
+    - source: |
+        package service; import other.company.controller.External; class T {}
+      style: secondary
+      start: 0
+      end: 70

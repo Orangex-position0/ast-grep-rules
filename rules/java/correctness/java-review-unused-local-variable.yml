@@ -1,0 +1,33 @@
+id: java-review-unused-local-variable
+language: Java
+severity: warning
+message: 后续语句未发现对局部变量 `$NAME` 的引用，请复核声明及初始化表达式。
+note: |
+  仅检查代码块内只声明一个变量的语句，按语法名称搜索后续语句。
+  初始化表达式可能有副作用，需人工处理。
+rule:
+  kind: local_variable_declaration
+  inside:
+    kind: block
+  all:
+    - not:
+        has:
+          kind: variable_declarator
+          follows:
+            kind: variable_declarator
+            stopBy: end
+    - has:
+        kind: variable_declarator
+        has:
+          field: name
+          kind: identifier
+          pattern: $NAME
+          not:
+            regex: '^_$'
+    - not:
+        precedes:
+          stopBy: end
+          has:
+            stopBy: end
+            kind: identifier
+            pattern: $NAME

@@ -1,0 +1,40 @@
+id: java-no-empty-control-body
+language: Java
+severity: error
+message: 控制语句的分号空体可能是误写；请复核原意或说明原因并具名抑制。
+note: |
+  仅检查 if/else、while、普通及增强 for、do/while 的分号语句体。
+  不检查空块、for 头部和 do/while 结尾分号；不提供自动修复。
+  诊断定位控制语句，抑制声明放在该语句开始行之前；空 else 也报告其所属 if。
+rule:
+  any:
+    - all:
+        - kind: if_statement
+        - has:
+            field: consequence
+            regex: '^;$'
+    - all:
+        - kind: if_statement
+        - has:
+            field: alternative
+            regex: '^;$'
+    - all:
+        - kind: while_statement
+        - has:
+            field: body
+            regex: '^;$'
+    - all:
+        - kind: for_statement
+        - has:
+            field: body
+            regex: '^;$'
+    - all:
+        - kind: enhanced_for_statement
+        - has:
+            field: body
+            regex: '^;$'
+    - all:
+        - kind: do_statement
+        - has:
+            field: body
+            regex: '^;$'

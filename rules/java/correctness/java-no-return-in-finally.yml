@@ -1,0 +1,21 @@
+id: java-no-return-in-finally
+language: Java
+severity: error
+message: 不要从 finally 返回；这可能覆盖 try/catch 的返回值或异常。
+note: |
+  仅检查退出 finally 所属执行作用域的 return，不跨越 lambda、方法、构造器或类体边界。
+  内层执行作用域自己的 finally 仍独立检查；必要例外说明原因并具名抑制。
+  不检查 throw，不自动删除或移动 return。
+rule:
+  kind: return_statement
+  inside:
+    kind: finally_clause
+    stopBy:
+      any:
+        - kind: lambda_expression
+        - kind: method_declaration
+        - kind: constructor_declaration
+        - kind: compact_constructor_declaration
+        - kind: class_body
+        - kind: enum_body
+        - kind: interface_body

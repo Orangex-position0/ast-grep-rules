@@ -1,0 +1,32 @@
+id: java-no-controller-to-mapper-import
+language: Java
+severity: error
+message: 已采纳分层约定：controller 包不得导入 mapper 包下的类型或成员。
+note: |
+  按完整小写包段及子包检查，不限定业务前缀，第三方同名包也可能命中。
+  不解析真实包/类型边界，不追踪全限定类型引用、反射或间接依赖，不自动修复。
+  必要例外说明原因，并在 import 之前指定规则抑制。
+rule:
+  all:
+    - kind: import_declaration
+    - any:
+        - pattern: import $TYPE;
+        - pattern: import $PACKAGE.*;
+        - pattern: import static $MEMBER;
+        - pattern: import static $OWNER.*;
+    - inside:
+        kind: program
+        has:
+          pattern: package $CONTROLLER_PKG;
+        stopBy: end
+constraints:
+  CONTROLLER_PKG:
+    regex: '(^|\.)controller(\.|$)'
+  TYPE:
+    regex: '(^|\.)mapper\.'
+  PACKAGE:
+    regex: '(^|\.)mapper(\.|$)'
+  MEMBER:
+    regex: '(^|\.)mapper\.[^.]+\..+$'
+  OWNER:
+    regex: '(^|\.)mapper\.'

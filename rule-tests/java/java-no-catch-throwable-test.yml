@@ -1,0 +1,26 @@
+id: java-no-catch-throwable
+valid:
+  - |
+    class T { void f() { try { run(); } catch (Exception e) {} } }
+  - |
+    class T { void f() { try { run(); } catch (Error e) {} } }
+  - |
+    class T { void f() { try { run(); } catch (IOException | SQLException e) {} } }
+  - |
+    class T { String text = "catch (Throwable e) {}"; }
+  - |
+    class T { void f() { /* catch (Throwable e) {} */ } }
+invalid:
+  - |
+    class T { void f() { try { run(); } catch (Throwable e) {} } }
+  - |
+    class T { void f() { try { run(); } catch (Throwable e) { throw e; } } }
+  - |
+    class T { void f() { try { run(); } catch (java.lang.Throwable e) { logger.error("failed", e); } } }
+  - |
+    class T { void f() { try { run(); } catch (final Throwable e) { throw e; } } }
+  - |
+    class T { void f() { try { run(); } catch (@A final java.lang.Throwable e) { throw e; } } }
+  # 已知误报：简单名称被自定义类型遮蔽。
+  - |
+    class Throwable extends Exception {} class T { void f() { try { run(); } catch (Throwable e) { throw e; } } }
