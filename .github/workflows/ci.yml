@@ -1,0 +1,21 @@
+name: Rules
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install ast-grep
+        run: npm install --global @ast-grep/cli@0.51.3
+      - name: Check rules and integration
+        run: ./scripts/check.sh
